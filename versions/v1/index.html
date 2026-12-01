@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruddam — The Tareekh Edition | Islamic content that grows brands</title>
+<meta name="description" content="Ruddam builds Islamic history content for companies using AI. We grew @tareekh.anime to 50,000 followers in one month.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ============ EDIT ME ============
+   Contact link + figure images live here and in the CONFIG block at the bottom.
+   Drop images into /assets/figures/ with the file names used below. */
+:root{
+  --ink:#0b0a08;
+  --night:#07070a;
+  --paper:#e9e4d6;
+  --paper-2:#dcd5c2;
+  --gold:#c9a45c;
+  --gold-soft:rgba(201,164,92,.35);
+  --emerald:#0f5a46;
+  --lapis:#1f3a8a;
+  --rose:#b4475a;
+  --text:#14120e;
+  --muted:#6b6457;
+  --serif:"Instrument Serif", "Times New Roman", serif;
+  --sans:Inter, system-ui, sans-serif;
+  --arabic:Amiri, serif;
+  --nav-w:150px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 22px;font-size:13px;font-weight:600;color:#fff;mix-blend-mode:difference}
+.topbar .brand{display:flex;gap:10px;align-items:center;text-decoration:none}
+.topbar .brand small{font-weight:500;opacity:.6}
+.topbar .links{display:flex;gap:22px;align-items:center}
+.topbar .links a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:#fff;color:#000;font-weight:600;font-size:13px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.gold{background:var(--gold);color:var(--ink)}
+
+/* ---------- side chapter nav ---------- */
+.chapters{position:fixed;left:22px;bottom:22px;z-index:40;width:var(--nav-w);font-family:var(--sans);font-size:15px;font-weight:600;line-height:1.05;letter-spacing:-.01em;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s;pointer-events:none}
+.chapters.show{opacity:1;transform:none;pointer-events:auto}
+.chapters .edition{font-size:14px;margin-bottom:46vh;line-height:1}
+.chapters ol{list-style:none}
+.chapters li a{display:flex;justify-content:space-between;text-decoration:none;color:rgba(20,18,14,.35);padding:1px 0;transition:color .2s}
+.chapters li a span{font-family:var(--arabic);font-weight:400;font-size:13px}
+.chapters li a.active,.chapters li a:hover{color:var(--text)}
+.chapters.on-dark,.chapters.on-dark li a.active,.chapters.on-dark li a:hover{color:#fff}
+.chapters.on-dark li a{color:rgba(255,255,255,.35)}
+.chapters footer{margin-top:22px;font-size:10px;font-weight:500;opacity:.6;line-height:1.4}
+
+/* ---------- INTRO (starfield + frame) ---------- */
+.intro{position:relative;height:220vh;background:var(--night)}
+.intro .sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.lattice{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.intro .portrait{position:absolute;right:-4vw;bottom:0;height:100%;width:62vw;opacity:0;transition:opacity .1s linear}
+.intro .portrait .fig{height:100%}
+.frame{position:absolute;left:50%;top:50%;width:min(270px,58vw);aspect-ratio:3/4.1;transform:translate(-50%,-50%);border:1.5px solid rgba(255,255,255,.7);display:flex;align-items:center;padding:0 0 0 18px;color:#fff;z-index:3}
+.frame h1{font-family:var(--sans);font-weight:700;font-size:21px;line-height:.98;letter-spacing:-.03em}
+.frame h1 em{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--gold);font-size:1.15em}
+.frame .ar{position:absolute;right:14px;bottom:10px;font-family:var(--arabic);font-size:22px;color:var(--gold)}
+.frame .yr{position:absolute;left:18px;top:14px;font-size:10px;letter-spacing:.2em;opacity:.6}
+.scroll-cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);color:rgba(255,255,255,.55);font-size:11px;letter-spacing:.25em;text-transform:uppercase;z-index:3}
+.intro .headline{position:absolute;left:6vw;right:38vw;top:44%;color:#fff;z-index:4;opacity:0;transform:translateY(30px)}
+.intro .headline h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,72px);line-height:.95;letter-spacing:-.02em}
+.swash{font-family:var(--serif);font-style:italic;font-size:2.1em;line-height:0;vertical-align:-.18em;margin-right:-.06em;color:var(--gold)}
+.intro .headline p{margin-top:22px;max-width:440px;font-size:15px;line-height:1.5;color:rgba(255,255,255,.7)}
+.intro .headline .ctas{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+
+/* ---------- figure slot (image with graceful placeholder) ---------- */
+.fig{position:relative;overflow:hidden;width:100%;height:100%;background:
+   radial-gradient(120% 80% at 70% 20%, rgba(201,164,92,.25), transparent 60%),
+   linear-gradient(160deg,#1b1712,#0b0a08)}
+.fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
+.fig .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--gold);text-align:center;padding:20px}
+.fig .ph svg{width:46%;max-width:260px;opacity:.55}
+.fig .ph b{font-family:var(--arabic);font-size:clamp(28px,3.2vw,52px);font-weight:400;line-height:1.1}
+.fig .ph small{font-family:var(--sans);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(233,228,214,.55)}
+.fig.loaded .ph{display:none}
+.fig.mask-fade img{-webkit-mask-image:linear-gradient(to left,#000 55%,transparent);mask-image:linear-gradient(to left,#000 55%,transparent)}
+
+/* ---------- torn paper edge ---------- */
+.torn-top{position:relative}
+.torn-top::before{content:"";position:absolute;left:0;right:0;top:-38px;height:40px;background:inherit;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40 L0 22 L30 26 L55 14 L90 24 L120 10 L160 22 L190 16 L230 28 L260 12 L300 20 L335 8 L370 24 L410 16 L440 26 L480 10 L520 22 L555 14 L590 28 L630 12 L665 20 L700 6 L740 22 L775 14 L810 26 L850 10 L885 22 L920 16 L960 28 L995 12 L1030 22 L1065 8 L1100 24 L1140 14 L1170 24 L1200 16 L1200 40Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40 L0 22 L30 26 L55 14 L90 24 L120 10 L160 22 L190 16 L230 28 L260 12 L300 20 L335 8 L370 24 L410 16 L440 26 L480 10 L520 22 L555 14 L590 28 L630 12 L665 20 L700 6 L740 22 L775 14 L810 26 L850 10 L885 22 L920 16 L960 28 L995 12 L1030 22 L1065 8 L1100 24 L1140 14 L1170 24 L1200 16 L1200 40Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+
+/* ---------- paper sections ---------- */
+.paper{background:var(--paper);position:relative}
+.paper::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .25 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:1;padding:120px 6vw 120px calc(var(--nav-w) + 6vw);max-width:1500px;margin:0 auto}
+.kicker{font-size:12px;font-weight:600;letter-spacing:.06em;margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.kicker .ar{font-family:var(--arabic);font-weight:400;font-size:16px;color:var(--gold)}
+.big{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,84px);line-height:.95;letter-spacing:-.02em;max-width:16ch}
+.lede{font-size:clamp(20px,2vw,30px);font-family:var(--serif);line-height:1.15;max-width:30ch;margin-top:18px}
+.body{font-size:15px;line-height:1.6;color:var(--muted);max-width:52ch;margin-top:16px}
+
+/* proof */
+.proof-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:end;margin-top:60px}
+.counter{font-family:var(--serif);font-size:clamp(110px,17vw,260px);line-height:.8;letter-spacing:-.04em}
+.counter sup{font-size:.35em;vertical-align:.9em;color:var(--gold)}
+.counter-label{font-size:14px;font-weight:600;margin-top:16px;display:flex;gap:18px;flex-wrap:wrap}
+.counter-label span{padding:6px 12px;border:1px solid rgba(20,18,14,.25);border-radius:999px}
+.stat-list{display:grid;gap:0;border-top:1px solid rgba(20,18,14,.2)}
+.stat-list div{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(20,18,14,.2)}
+.stat-list b{font-family:var(--serif);font-weight:400;font-size:44px;line-height:1}
+.stat-list small{font-size:13px;color:var(--muted);text-align:right;max-width:22ch}
+
+/* pages fan */
+.fan{position:relative;height:440px;margin-top:70px;display:flex;justify-content:center;align-items:center}
+.card{position:absolute;width:230px;height:310px;background:#fbf8f0;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.08);padding:12px;display:flex;flex-direction:column;text-decoration:none;color:var(--text);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.card .art{flex:1;border-radius:9px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:14px;color:#fff}
+.card .art .glyph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-style:italic;font-size:120px;opacity:.9}
+.card .art span{position:relative;font-size:12px;font-weight:600;background:rgba(0,0,0,.35);padding:4px 8px;border-radius:999px;backdrop-filter:blur(4px)}
+.card .meta{padding:12px 4px 2px}
+.card .meta b{display:block;font-size:15px}
+.card .meta small{font-size:12px;color:var(--muted)}
+.card .meta i{float:right;font-style:normal;font-size:11px;font-weight:600;background:var(--ink);color:#fff;padding:3px 8px;border-radius:999px}
+.card:hover{z-index:10;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+
+/* chapters with figures */
+.chapter{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;position:relative}
+.chapter .fig{min-height:100vh;position:sticky;top:0;height:100vh}
+.chapter .copy{padding:120px 6vw;display:flex;flex-direction:column;justify-content:center}
+.chapter.dark{background:var(--night);color:#efe9da}
+.chapter.dark .body{color:rgba(239,233,218,.62)}
+.chapter.paper .copy{padding-left:calc(var(--nav-w) + 4vw)}
+.chapter.flip .fig{order:2}
+.chapter.flip .copy{order:1}
+.role{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold);margin-bottom:10px}
+.who{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.55;margin-top:40px}
+.deliverables{list-style:none;margin-top:30px;display:grid;gap:0;max-width:520px;border-top:1px solid currentColor;border-color:rgba(127,120,104,.35)}
+.deliverables li{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid rgba(127,120,104,.35);font-size:15px}
+.deliverables li span{opacity:.5;font-size:13px}
+.quote-big{font-family:var(--serif);font-size:clamp(34px,4vw,64px);line-height:1;letter-spacing:-.02em;max-width:15ch}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:60px}
+.step{background:#fbf8f0;border-radius:14px;padding:22px;min-height:260px;display:flex;flex-direction:column;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.step .n{font-family:var(--arabic);font-size:44px;color:var(--gold);line-height:1}
+.step h3{font-family:var(--serif);font-weight:400;font-size:28px;margin-top:auto;line-height:1}
+.step p{font-size:13.5px;line-height:1.55;color:var(--muted);margin-top:10px}
+
+/* who it's for */
+.marquee{overflow:hidden;border-top:1px solid rgba(20,18,14,.2);border-bottom:1px solid rgba(20,18,14,.2);margin-top:60px;padding:22px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:mq 40s linear infinite;font-family:var(--serif);font-size:44px}
+.marquee em{color:var(--gold);font-style:normal;margin:0 26px;font-family:var(--arabic);font-size:30px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* FAQ */
+details{border-bottom:1px solid rgba(20,18,14,.2);padding:20px 0;max-width:820px}
+details:first-of-type{border-top:1px solid rgba(20,18,14,.2)}
+summary{font-family:var(--serif);font-size:26px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::after{content:"+";font-family:var(--sans);font-weight:400;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:12px;color:var(--muted);line-height:1.6;font-size:15px;max-width:65ch}
+
+/* final CTA */
+.finale{position:relative;min-height:100vh;background:var(--night);color:#fff;overflow:hidden;display:flex;align-items:center}
+.finale .fig{position:absolute;right:0;top:0;width:55%;height:100%}
+.finale .copy{position:relative;z-index:2;padding:120px 6vw 120px calc(var(--nav-w) + 6vw);max-width:900px}
+.finale h2{font-family:var(--serif);font-weight:400;font-size:clamp(46px,6.4vw,110px);line-height:.92;letter-spacing:-.02em}
+.finale p{margin-top:22px;max-width:44ch;color:rgba(255,255,255,.7);line-height:1.55}
+.finale .ctas{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
+.finale .lattice{opacity:.25}
+.site-foot{background:var(--night);color:rgba(255,255,255,.45);font-size:12px;padding:26px 22px 26px calc(var(--nav-w) + 6vw);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid rgba(255,255,255,.08)}
+.site-foot a{text-decoration:none}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  :root{--nav-w:0px}
+  .chapters,.topbar .links a:not(.btn){display:none}
+  .intro .portrait{width:100vw;right:0;opacity:.0}
+  .intro .headline{left:6vw;right:6vw;top:auto;bottom:14vh}
+  .proof-grid,.chapter{grid-template-columns:1fr}
+  .chapter .fig{position:relative;height:70vh;min-height:0}
+  .chapter.flip .fig{order:0}
+  .chapter .copy{padding:70px 6vw}
+  .chapter.paper .copy{padding-left:6vw}
+  .steps{grid-template-columns:1fr 1fr}
+  .fan{height:auto;flex-direction:column;gap:18px}
+  .card{position:relative;transform:none!important;width:100%;max-width:340px}
+  .finale .fig{width:100%;opacity:.35}
+  .wrap,.finale .copy,.site-foot{padding-left:6vw}
+}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .marquee div{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<header class="topbar">
+  <a class="brand" href="#top">Ruddam <small>The Tareekh Edition '26</small></a>
+  <nav class="links">
+    <a href="#proof">Proof</a>
+    <a href="#pages">Pages</a>
+    <a href="#services">Services</a>
+    <a class="btn" href="#contact" data-contact>Book a call</a>
+  </nav>
+</header>
+
+<!-- ===== SIDE CHAPTER NAV ===== -->
+<aside class="chapters" id="chapters">
+  <div class="edition">The<br>T<span style="font-family:var(--serif);font-style:italic;font-weight:400">a</span>reekh<br>Edition</div>
+  <ol>
+    <li><a href="#proof">Proof <span>١</span></a></li>
+    <li><a href="#pages">Pages <span>٢</span></a></li>
+    <li><a href="#scholar">Story <span>٣</span></a></li>
+    <li><a href="#engineer">Production <span>٤</span></a></li>
+    <li><a href="#traveller">Distribution <span>٥</span></a></li>
+    <li><a href="#founder">Brand <span>٦</span></a></li>
+    <li><a href="#process">Process <span>٧</span></a></li>
+    <li><a href="#faq">FAQ <span>٨</span></a></li>
+    <li><a href="#contact">Contact <span>٩</span></a></li>
+  </ol>
+  <footer>© Ruddam 2026<br>Islamic content, built with AI</footer>
+</aside>
+
+<!-- ===== INTRO ===== -->
+<section class="intro" id="top">
+  <div class="sticky">
+    <canvas id="stars"></canvas>
+    <svg class="lattice" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <g fill="none" stroke="rgba(201,164,92,.35)" stroke-width=".7">
+        <circle cx="600" cy="400" r="380"/><circle cx="600" cy="400" r="250"/>
+        <rect x="350" y="150" width="500" height="500"/>
+        <rect x="350" y="150" width="500" height="500" transform="rotate(45 600 400)"/>
+        <line x1="0" y1="400" x2="1200" y2="400"/><line x1="600" y1="0" x2="600" y2="800"/>
+        <line x1="0" y1="0" x2="1200" y2="800"/><line x1="1200" y1="0" x2="0" y2="800"/>
+        <path d="M600 20 A380 380 0 0 1 980 400"/><circle cx="980" cy="400" r="120"/><circle cx="220" cy="400" r="120"/>
+      </g>
+    </svg>
+    <div class="portrait" id="introPortrait">
+      <div class="fig mask-fade" data-src="../../assets/figures/salahuddin.jpg" data-ar="صلاح الدين" data-name="Salahuddin Ayyubi"></div>
+    </div>
+    <div class="frame" id="frame">
+      <span class="yr">EDITION 2026</span>
+      <h1>The<br>T<em>a</em>reekh<br>Edition</h1>
+      <span class="ar">تاريخ</span>
+    </div>
+    <div class="headline" id="introHeadline">
+      <h2><span class="swash">H</span>istory is the most viral story on earth. We make it work for your brand.</h2>
+      <p>Ruddam is an AI-powered content studio telling Islamic history in cinematic, scroll-stopping form, for companies that want an audience who actually cares.</p>
+      <div class="ctas">
+        <a class="btn gold" href="#contact" data-contact>Book a strategy call →</a>
+        <a class="btn" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)" href="#proof">See the numbers</a>
+      </div>
+    </div>
+    <div class="scroll-cue" id="cue">Scroll</div>
+  </div>
+</section>
+
+<!-- ===== PROOF ===== -->
+<section class="paper torn-top" id="proof" data-theme="light">
+  <div class="wrap">
+    <div class="kicker reveal">Proof <span class="ar">١</span></div>
+    <h2 class="big reveal">One page. One month. Fifty thousand people.</h2>
+    <p class="lede reveal">We launched <a href="https://www.instagram.com/tareekh.anime/" target="_blank" rel="noopener">@tareekh.anime</a> from zero and grew it to 50K followers in 30 days, using anime-style Islamic history reels made with our AI pipeline.</p>
+    <div class="proof-grid">
+      <div class="reveal">
+        <div class="counter"><span id="count">0</span><sup>K</sup></div>
+        <div class="counter-label"><span>Followers</span><span>30 days</span><span>From zero</span></div>
+      </div>
+      <div class="stat-list reveal">
+        <div><b>4</b><small>Pages built from scratch this year</small></div>
+        <div><b>30</b><small>Days to 50K on @tareekh.anime</small></div>
+        <div><b>1</b><small>Repeatable system, now available for your brand</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PAGES ===== -->
+<section class="paper" id="pages" data-theme="light" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="kicker reveal">The portfolio <span class="ar">٢</span></div>
+    <h2 class="big reveal">Not a lucky hit. A playbook, run four times.</h2>
+    <p class="body reveal">Every page below was built by us in 2026 with the same research → script → AI production → distribution system. Tap a card to see the work.</p>
+    <div class="fan" id="fan">
+      <a class="card" href="https://www.instagram.com/tareekh.anime/" target="_blank" rel="noopener" style="--r:-14deg;--x:-330px;--y:30px">
+        <div class="art" style="background:linear-gradient(150deg,#0f5a46,#c9a45c)"><div class="glyph" style="font-family:var(--arabic);font-style:normal">ت</div><span>Islamic history · anime</span></div>
+        <div class="meta"><i>50K / 30d</i><b>@tareekh.anime</b><small>Our flagship</small></div>
+      </a>
+      <a class="card" href="https://www.instagram.com/cryptic.past/" target="_blank" rel="noopener" style="--r:-5deg;--x:-110px;--y:0px">
+        <div class="art" style="background:linear-gradient(150deg,#1f3a8a,#7aa0c8)"><div class="glyph">C</div><span>Lost history</span></div>
+        <div class="meta"><i>2026</i><b>@cryptic.past</b><small>Mysteries of the past</small></div>
+      </a>
+      <a class="card" href="https://www.instagram.com/suddenly.horror/" target="_blank" rel="noopener" style="--r:5deg;--x:110px;--y:0px">
+        <div class="art" style="background:linear-gradient(150deg,#3a0d14,#b4475a)"><div class="glyph">S</div><span>Horror shorts</span></div>
+        <div class="meta"><i>2026</i><b>@suddenly.horror</b><small>Short-form horror</small></div>
+      </a>
+      <a class="card" href="https://www.instagram.com/creepypasta.irl/" target="_blank" rel="noopener" style="--r:14deg;--x:330px;--y:30px">
+        <div class="art" style="background:linear-gradient(150deg,#141414,#5b5b5b)"><div class="glyph">C</div><span>Creepypasta</span></div>
+        <div class="meta"><i>2026</i><b>@creepypasta.irl</b><small>Stories, brought to life</small></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES (figure chapters) ===== -->
+<div id="services"></div>
+
+<section class="chapter dark" id="scholar" data-theme="dark">
+  <div class="fig" data-src="../../assets/figures/ibn-sina.jpg" data-ar="ابن سينا" data-name="Ibn Sina"></div>
+  <div class="copy">
+    <div class="role reveal">The Scholar · ٣</div>
+    <h2 class="quote-big reveal">Stories researched like a scholar, written like a thriller.</h2>
+    <p class="body reveal">Every piece starts with sources, not vibes. We find the moments in 1,400 years of Islamic history that make people stop, feel something and share, then tie them back to what your brand stands for.</p>
+    <ul class="deliverables reveal">
+      <li>Historical research &amp; fact-checking <span>Included</span></li>
+      <li>Hook-first reel &amp; carousel scripts <span>Weekly</span></li>
+      <li>Brand-to-history story mapping <span>Strategy</span></li>
+    </ul>
+    <p class="who reveal">Ibn Sina · 980–1037 · Physician &amp; philosopher</p>
+  </div>
+</section>
+
+<section class="chapter paper flip" id="engineer" data-theme="light">
+  <div class="fig" data-src="../../assets/figures/al-jazari.jpg" data-ar="الجزري" data-name="Al-Jazari"></div>
+  <div class="copy">
+    <div class="role reveal">The Engineer · ٤</div>
+    <h2 class="quote-big reveal">An AI production line, built by hand.</h2>
+    <p class="body reveal">We've engineered a pipeline that turns a script into a cinematic, anime-grade reel: locked character designs, consistent worlds and shot-by-shot storyboards. Studio quality at a fraction of studio time.</p>
+    <ul class="deliverables reveal">
+      <li>Cinematic AI storyboards &amp; visuals <span>Per reel</span></li>
+      <li>Consistent characters &amp; locations <span>Series-ready</span></li>
+      <li>Edit, voiceover, music &amp; captions <span>Done for you</span></li>
+    </ul>
+    <p class="who reveal">Al-Jazari · 1136–1206 · Engineer &amp; inventor</p>
+  </div>
+</section>
+
+<section class="chapter dark" id="traveller" data-theme="dark">
+  <div class="fig" data-src="../../assets/figures/ibn-battuta.jpg" data-ar="ابن بطوطة" data-name="Ibn Battuta"></div>
+  <div class="copy">
+    <div class="role reveal">The Traveller · ٥</div>
+    <h2 class="quote-big reveal">Content that travels further than you'd think.</h2>
+    <p class="body reveal">Great content is half the job. We post, test and iterate on hooks, formats and timing the same way we took a brand-new page to 50K in a month.</p>
+    <ul class="deliverables reveal">
+      <li>Instagram, TikTok &amp; YouTube Shorts <span>Multi-platform</span></li>
+      <li>Hook testing &amp; format iteration <span>Ongoing</span></li>
+      <li>Monthly growth report <span>Monthly</span></li>
+    </ul>
+    <p class="who reveal">Ibn Battuta · 1304–1369 · Explorer</p>
+  </div>
+</section>
+
+<section class="chapter paper flip" id="founder" data-theme="light">
+  <div class="fig" data-src="../../assets/figures/fatima-al-fihri.jpg" data-ar="فاطمة الفهرية" data-name="Fatima al-Fihri"></div>
+  <div class="copy">
+    <div class="role reveal">The Founder · ٦</div>
+    <h2 class="quote-big reveal">Build something that outlasts the algorithm.</h2>
+    <p class="body reveal">For Muslim-owned brands and businesses serving the Ummah: we build an owned content channel your audience trusts, so every launch lands on people who already know you.</p>
+    <ul class="deliverables reveal">
+      <li>Branded history series for your company <span>Signature</span></li>
+      <li>New page launch, zero to community <span>90 days</span></li>
+      <li>Ramadan &amp; Eid campaign content <span>Seasonal</span></li>
+    </ul>
+    <p class="who reveal">Fatima al-Fihri · c. 800–880 · Founder of al-Qarawiyyin</p>
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section class="paper" id="process" data-theme="light">
+  <div class="wrap">
+    <div class="kicker reveal">How it works <span class="ar">٧</span></div>
+    <h2 class="big reveal">From first call to first viral reel.</h2>
+    <div class="steps">
+      <div class="step reveal"><div class="n">١</div><h3>Discovery</h3><p>A 30-minute call to understand your brand, audience and goals.</p></div>
+      <div class="step reveal"><div class="n">٢</div><h3>Story map</h3><p>We pick the eras, figures and formats that fit your brand, and write the first scripts.</p></div>
+      <div class="step reveal"><div class="n">٣</div><h3>Production</h3><p>Our AI pipeline produces cinematic reels and carousels, reviewed by you before anything goes live.</p></div>
+      <div class="step reveal"><div class="n">٤</div><h3>Growth</h3><p>We publish, measure and double down on what works, every single week.</p></div>
+    </div>
+    <div class="marquee" aria-hidden="true"><div>
+      Modest fashion <em>✦</em> Halal food <em>✦</em> Islamic finance <em>✦</em> Education &amp; apps <em>✦</em> Travel &amp; Umrah <em>✦</em> Fragrance <em>✦</em> Publishing <em>✦</em>
+      Modest fashion <em>✦</em> Halal food <em>✦</em> Islamic finance <em>✦</em> Education &amp; apps <em>✦</em> Travel &amp; Umrah <em>✦</em> Fragrance <em>✦</em> Publishing <em>✦</em>
+    </div></div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="paper" id="faq" data-theme="light" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="kicker reveal">Questions <span class="ar">٨</span></div>
+    <h2 class="big reveal" style="margin-bottom:40px">Asked &amp; answered.</h2>
+    <details class="reveal"><summary>Is the history accurate?</summary><p>Yes. Every script is researched from historical sources and checked before production. We flag popular myths instead of repeating them.</p></details>
+    <details class="reveal"><summary>How do you handle Islamic sensitivities?</summary><p>We never depict prophets or the Sahaba, and keep visuals and music choices respectful. You approve every piece before it goes live.</p></details>
+    <details class="reveal"><summary>What does "made with AI" mean for quality?</summary><p>AI is our production engine, not our storyteller. Research, scripting, direction and editing are done by people. AI lets us produce cinematic visuals at a speed and cost traditional animation can't match.</p></details>
+    <details class="reveal"><summary>Do you post on our account or build a new page?</summary><p>Either. We can produce content for your existing channels, or launch and grow a dedicated history page that your brand owns.</p></details>
+  </div>
+</section>
+
+<!-- ===== FINALE / CONTACT ===== -->
+<section class="finale" id="contact" data-theme="dark">
+  <svg class="lattice" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
+    <g fill="none" stroke="rgba(201,164,92,.4)" stroke-width=".7"><circle cx="900" cy="400" r="380"/><rect x="650" y="150" width="500" height="500" transform="rotate(45 900 400)"/><rect x="650" y="150" width="500" height="500"/></g>
+  </svg>
+  <div class="fig mask-fade" data-src="../../assets/figures/salahuddin-2.jpg" data-ar="صلاح الدين" data-name="Salahuddin Ayyubi"></div>
+  <div class="copy">
+    <div class="kicker reveal" style="color:var(--gold)">Your chapter <span class="ar">٩</span></div>
+    <h2 class="reveal"><span class="swash">Y</span>our brand has a story. Let's make it history.</h2>
+    <p class="reveal">We take on a small number of brands each month so every one gets our full attention. Tell us about yours.</p>
+    <div class="ctas reveal">
+      <a class="btn gold" href="#" data-contact>Book a strategy call →</a>
+      <a class="btn" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)" href="https://www.instagram.com/tareekh.anime/" target="_blank" rel="noopener">See @tareekh.anime</a>
+    </div>
+  </div>
+</section>
+<footer class="site-foot">
+  <span>© 2026 Ruddam. Islamic content, built with AI.</span>
+  <span><a href="https://www.instagram.com/tareekh.anime/" target="_blank" rel="noopener">Instagram</a></span>
+</footer>
+
+<script>
+/* ============ CONFIG — edit these ============ */
+const CONFIG = {
+  // Where "Book a call" buttons go: a Calendly link, WhatsApp link (https://wa.me/...), or mailto:you@domain.com
+  contactUrl: "#contact"
+};
+/* ============================================ */
+
+document.querySelectorAll('[data-contact]').forEach(a => { if (CONFIG.contactUrl !== '#contact') { a.href = CONFIG.contactUrl; a.target = '_blank'; } });
+
+/* Figure slots: load image if present, otherwise show an elegant placeholder */
+const star8 = '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="20" y="20" width="60" height="60"/><rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="14"/></svg>';
+document.querySelectorAll('.fig[data-src]').forEach(el => {
+  el.innerHTML = `<div class="ph">${star8}<b>${el.dataset.ar}</b><small>${el.dataset.name}</small></div>`;
+  const img = new Image();
+  img.alt = el.dataset.name;
+  img.onload = () => { el.appendChild(img); el.classList.add('loaded'); };
+  img.src = el.dataset.src;
+});
+
+/* Starfield */
+const cv = document.getElementById('stars'), cx = cv.getContext('2d');
+let stars = [];
+function sizeStars(){
+  cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio;
+  stars = Array.from({length: 220}, () => ({x: Math.random()*cv.width, y: Math.random()*cv.height, r: Math.random()*1.4*devicePixelRatio + .2, t: Math.random()*6.28, s: .01 + Math.random()*.03, big: Math.random() < .03}));
+}
+function drawStars(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  for (const s of stars){
+    s.t += s.s; const a = .35 + Math.sin(s.t)*.35;
+    cx.fillStyle = `rgba(255,248,230,${a})`;
+    cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 6.28); cx.fill();
+    if (s.big){ cx.strokeStyle = `rgba(255,240,210,${a*.6})`; cx.lineWidth = devicePixelRatio*.6; const l = s.r*8;
+      cx.beginPath(); cx.moveTo(s.x-l,s.y); cx.lineTo(s.x+l,s.y); cx.moveTo(s.x,s.y-l); cx.lineTo(s.x,s.y+l); cx.stroke(); }
+  }
+  requestAnimationFrame(drawStars);
+}
+sizeStars(); drawStars(); addEventListener('resize', sizeStars);
+
+/* Intro scroll choreography */
+const intro = document.querySelector('.intro'), frame = document.getElementById('frame'),
+      portrait = document.getElementById('introPortrait'), head = document.getElementById('introHeadline'), cue = document.getElementById('cue');
+const lerp = (a,b,t) => a + (b-a)*t, clamp = t => Math.max(0, Math.min(1, t));
+function onScroll(){
+  const p = clamp(scrollY / (intro.offsetHeight - innerHeight));
+  const a = clamp(p / .45), b = clamp((p - .35) / .45);
+  const mobile = innerWidth < 900;
+  // frame shrinks & moves to the corner
+  frame.style.transform = `translate(${lerp(-50, mobile ? -50 : -50, a)}%, -50%) scale(${lerp(1, .55, a)})`;
+  frame.style.left = mobile ? '50%' : lerp(50, 12, a) + '%';
+  frame.style.top = lerp(50, mobile ? 22 : 30, a) + '%';
+  frame.style.opacity = mobile ? 1 - b : 1;
+  portrait.style.opacity = mobile ? a * .45 : a;
+  head.style.opacity = b; head.style.transform = `translateY(${(1-b)*30}px)`;
+  cue.style.opacity = 1 - a*3;
+
+  // side nav: show after intro & switch color by section theme
+  const nav = document.getElementById('chapters');
+  nav.classList.toggle('show', scrollY > intro.offsetHeight - innerHeight * .6);
+  let current = null, theme = 'dark';
+  document.querySelectorAll('[data-theme]').forEach(s => {
+    const r = s.getBoundingClientRect();
+    if (r.top <= innerHeight * .85 && r.bottom > innerHeight * .85) theme = s.dataset.theme;
+    if (r.top <= innerHeight * .5 && r.bottom > innerHeight * .5) current = s.id;
+  });
+  nav.classList.toggle('on-dark', theme === 'dark');
+  nav.querySelectorAll('a').forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
+}
+addEventListener('scroll', onScroll, {passive: true}); onScroll();
+
+/* Reveal on view + counter + fan */
+let counted = false;
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  if (e.target.querySelector && e.target.querySelector('#count') && !counted){
+    counted = true; const el = document.getElementById('count'), t0 = performance.now();
+    (function tick(t){ const k = clamp((t - t0)/1600); el.textContent = Math.round(50 * (1 - Math.pow(1-k, 3))); if (k < 1) requestAnimationFrame(tick); })(t0);
+  }
+  if (e.target.id === 'fan') e.target.querySelectorAll('.card').forEach((c,i) => setTimeout(() => { c.dataset.fanned = 1; place(c); }, i * 90));
+}), {threshold: .2});
+document.querySelectorAll('.reveal, #fan').forEach(el => io.observe(el));
+// fan layout scales with available width so cards never spill off-screen
+const fanEl = document.getElementById('fan');
+const cardX = c => parseFloat(c.style.getPropertyValue('--x')) * Math.min(1, (fanEl.clientWidth - 240) / 700);
+function place(c, hover){
+  if (!c.dataset.fanned) return;
+  c.style.transform = hover
+    ? `translate(${cardX(c)}px, -24px) rotate(0deg) scale(1.05)`
+    : `translate(${cardX(c)}px, ${c.style.getPropertyValue('--y')}) rotate(${c.style.getPropertyValue('--r')})`;
+}
+document.querySelectorAll('.card').forEach(c => {
+  c.addEventListener('mouseenter', () => place(c, true));
+  c.addEventListener('mouseleave', () => place(c));
+});
+addEventListener('resize', () => document.querySelectorAll('.card').forEach(c => place(c)));
+</script>
+</body>
+</html>

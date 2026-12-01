@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruddam | Islamic history content that grows brands</title>
+<link rel="icon" href="../../assets/brand/logo-red.png">
+<meta name="description" content="Ruddam builds Islamic history content for companies using AI. We grew @tareekh.anime to 50,000 followers in one month.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   RUDDAM — landing page (Shopify Editions-style motion)
+   Images: drop files into /assets (see README list in the chat / below)
+   ===================================================================== */
+:root{
+  --night:#050508; --paper:#eedfc8; --paper-2:#e6d6bd; --fiber:#f9f1e2;
+  --gold:#c9a45c; --ink:#121110; --muted:#5f5a4f;
+  --serif:"Instrument Serif","Times New Roman",serif;
+  --sans:Inter,system-ui,sans-serif; --arabic:Amiri,serif;
+  --nav-w:170px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--night)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{background:var(--night);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.loading{overflow:hidden}
+a{color:inherit}
+img,video{display:block}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 22px;color:#fff;transition:background .4s,color .4s}
+.topbar.light{color:var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:13px;font-weight:700;line-height:1.05}
+.brand .logo{height:34px;width:auto}
+.brand span{font-size:17px;letter-spacing:-.02em}
+.brand small{display:block;font-weight:500;opacity:.65}
+.topbar .right{display:flex;gap:14px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;font-weight:600;font-size:13px;text-decoration:none;border:0;cursor:pointer;background:#fff;color:#000;transition:transform .25s,background .3s,color .3s}
+.pill:hover{transform:translateY(-1px)}
+.topbar.light .pill{background:var(--ink);color:#fff}
+.pill.gold{background:var(--gold);color:var(--ink)}
+.pill.ghost{background:transparent;color:inherit;border:1px solid currentColor}
+.pill.sm{padding:6px 11px;font-size:11.5px;background:rgba(0,0,0,.06);color:var(--ink);border:1px solid rgba(0,0,0,.12)}
+
+/* ---------- side chapter nav ---------- */
+.sidenav{position:fixed;left:22px;top:70px;bottom:22px;z-index:90;width:var(--nav-w);display:flex;flex-direction:column;justify-content:space-between;color:#fff;opacity:0;pointer-events:none;transition:opacity .5s,color .35s}
+.sidenav.show{opacity:1;pointer-events:auto}
+.sidenav.light{color:var(--ink)}
+.sidenav .ed{font-weight:700;font-size:17px;line-height:.98;letter-spacing:-.02em}
+.sidenav .ed i{font-family:var(--serif);font-weight:400}
+.sidenav ol{list-style:none;font-weight:700;font-size:16px;line-height:1.02;letter-spacing:-.02em}
+.sidenav li a{display:flex;justify-content:space-between;text-decoration:none;opacity:.32;transition:opacity .25s}
+.sidenav li a span{font-family:var(--arabic);font-weight:400;font-size:13px}
+.sidenav li a.active,.sidenav li a:hover{opacity:1}
+.sidenav small{display:block;margin-top:16px;font-size:10px;font-weight:500;opacity:.55;line-height:1.4}
+
+/* =================== HERO (loader → painting → portal → ch.1) =================== */
+#hero{position:relative;height:780vh;z-index:1}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.layer{position:absolute;inset:0}
+
+/* painted scene (fallback drawn in SVG; replaced by assets/hero/scene.jpg if present) */
+.scene{transform-origin:50% 45%;will-change:transform}
+.scene svg,.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hfig{position:absolute;top:16vh;height:60vh;width:50vw;will-change:transform;filter:drop-shadow(0 30px 40px rgba(40,20,10,.35))}
+.hfig.left{left:-8vw}
+.hfig.right{right:-8vw}
+.hfig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center}
+.hfig .fb{position:absolute;left:12%;right:12%;bottom:6vh;top:10vh}
+.hfig.has-img .fb{display:none}
+
+/* portal canvas + chapter one */
+#portal{position:absolute;inset:0;width:100%;height:100%}
+.c1fig{position:absolute;right:2vw;top:12vh;bottom:0;width:60vw;opacity:0;will-change:filter,opacity,transform}
+.c1fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:right bottom;filter:drop-shadow(0 30px 50px rgba(0,0,0,.55));
+}
+.c1fig .fb{position:absolute;inset:6vh 4vw 0 18vw}
+.c1fig.has-img .fb{display:none}
+
+/* giant chapter titles */
+.mega{position:absolute;left:calc(var(--nav-w) + 3vw);bottom:22vh;color:#fff;font-family:var(--sans);font-weight:700;font-size:clamp(84px,15vw,250px);line-height:.82;letter-spacing:-.065em;will-change:transform;white-space:nowrap;z-index:5}
+.mega sup{font-size:.42em;letter-spacing:-.03em;vertical-align:.95em;margin-left:.04em}
+.serifline{position:absolute;left:calc(var(--nav-w) + 3vw);right:8vw;bottom:7vh;color:#fff;font-family:var(--serif);font-size:clamp(24px,2.9vw,46px);line-height:1.02;letter-spacing:-.01em;max-width:24ch;z-index:5;opacity:0;will-change:transform,opacity}
+.swash{font-family:var(--serif);font-style:italic;font-size:2.25em;line-height:0;vertical-align:-.24em;margin-right:-.05em;display:inline-block}
+
+/* loader */
+.loader-bg{background:#000;will-change:opacity}
+.construct{position:absolute;inset:0;width:100%;height:100%;will-change:opacity}
+.construct *{fill:none;stroke:rgba(255,255,255,.17);stroke-width:1.1}
+.construct .g{stroke:rgba(201,164,92,.38)}
+.construct>*{stroke-dasharray:1 1;stroke-dashoffset:1}
+body.go .construct>*{animation:draw 2.4s cubic-bezier(.65,0,.35,1) forwards}
+body.go .construct>:nth-child(odd){animation-delay:.25s}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+.frame{position:absolute;left:50%;top:50%;width:min(300px,68vw);aspect-ratio:3/4.15;transform:translate(-50%,-50%);color:#fff;z-index:20;will-change:transform}
+.frame .e{position:absolute;background:rgba(255,255,255,.85);transition:transform .42s cubic-bezier(.65,0,.35,1)}
+.frame .e.t{left:0;top:0;width:100%;height:1.4px;transform:scaleX(0);transform-origin:left;transition-delay:.35s}
+.frame .e.r{right:0;top:0;width:1.4px;height:100%;transform:scaleY(0);transform-origin:top;transition-delay:.77s}
+.frame .e.b{right:0;bottom:0;width:100%;height:1.4px;transform:scaleX(0);transform-origin:right;transition-delay:1.19s}
+.frame .e.l{left:0;bottom:0;width:1.4px;height:100%;transform:scaleY(0);transform-origin:bottom;transition-delay:1.61s}
+body.go .frame .e{transform:none}
+.frame-in{position:absolute;inset:0;padding:0 22px;display:flex;flex-direction:column;justify-content:center}
+.ftitle{font-weight:700;font-size:25px;line-height:.96;letter-spacing:-.035em;will-change:transform}
+.ftitle{font-size:30px}
+.ftitle .flogo{transform:scale(.85);margin-bottom:12px}
+.ftitle .flogo img{height:96px;width:auto;display:block}
+.ftitle .ch{display:inline-block;opacity:0;transform:translateY(.35em);transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1)}
+body.go .ftitle .ch{opacity:1;transform:none}
+.fmore{margin-top:16px;opacity:0;will-change:opacity}
+.fmore p{font-family:var(--serif);font-size:16px;line-height:1.05;margin-bottom:14px}
+.fmore ol{list-style:none;font-weight:700;font-size:14.5px;line-height:1.02;letter-spacing:-.02em}
+.fmore a{display:flex;justify-content:space-between;text-decoration:none}
+.fmore a span{font-family:var(--arabic);font-weight:400;font-size:12px;opacity:.7}
+.fmore a:hover{color:var(--gold)}
+.cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);color:rgba(255,255,255,.55);font-size:11px;letter-spacing:.3em;text-transform:uppercase;z-index:20;opacity:0;transition:opacity 1s 2.2s}
+body.go .cue{opacity:1}
+
+/* ================= PAPER blocks (slide over pinned stages) ================= */
+.paper-block{position:relative;z-index:10;margin-top:-100vh;background:var(--paper) url(../../assets/textures/paper.jpg) 0 0/1100px repeat;color:var(--ink)}
+.paper-block::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.15;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.torn{position:absolute;left:0;width:100%;height:80px;pointer-events:none;z-index:2}
+.torn svg{width:100%;height:100%;display:block}
+.torn.top{top:-79px;filter:drop-shadow(0 -10px 14px rgba(0,0,0,.45))}
+.torn.bottom{bottom:-79px;transform:scaleY(-1);filter:drop-shadow(0 -10px 14px rgba(0,0,0,.45))}
+.pin{position:relative;z-index:1;padding:16vh 6vw 22vh calc(var(--nav-w) + 6vw);max-width:1560px;margin:0 auto}
+
+.feature{margin-bottom:16vh}
+.swash-h{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,84px);line-height:.98;letter-spacing:-.02em;margin-bottom:5vh}
+.swash-h .swash{color:var(--ink)}
+.label{font-weight:700;font-size:15px;margin-bottom:6px}
+.lead{font-family:var(--serif);font-size:clamp(22px,2.2vw,34px);line-height:1.08;max-width:30ch}
+.lead + .pill{margin-top:16px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:34px 6vw;margin-top:8vh;max-width:1100px}
+.grid2 b{display:block;font-size:15px;margin-bottom:4px}
+.grid2 p{font-size:14px;line-height:1.5;color:var(--muted);max-width:42ch}
+
+/* proof counter */
+.proof{display:grid;grid-template-columns:1.25fr 1fr;gap:6vw;align-items:end;margin-top:6vh}
+.counter{font-family:var(--serif);font-size:clamp(130px,19vw,300px);line-height:.78;letter-spacing:-.05em}
+.counter sup{font-size:.32em;vertical-align:1.25em;color:var(--gold);letter-spacing:0}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chips span{font-size:13px;font-weight:600;padding:6px 12px;border:1px solid rgba(0,0,0,.25);border-radius:999px}
+.stats{border-top:1px solid rgba(0,0,0,.2)}
+.stats div{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(0,0,0,.2)}
+.stats b{font-family:var(--serif);font-weight:400;font-size:48px;line-height:1}
+.stats small{font-size:13px;color:var(--muted);text-align:right;max-width:24ch}
+
+/* fanned portfolio cards (scroll-linked spread) */
+.fan{position:relative;height:470px;margin-top:4vh}
+.card{position:absolute;left:50%;top:50%;width:240px;height:330px;margin:-165px 0 0 -120px;background:#fbf9f2;border-radius:16px;padding:12px;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);
+  box-shadow:0 24px 50px rgba(0,0,0,.18),0 2px 6px rgba(0,0,0,.08);will-change:transform;transition:box-shadow .3s}
+.card:hover{box-shadow:0 36px 70px rgba(0,0,0,.28)}
+.card .art{flex:1;border-radius:10px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:12px;color:#fff}
+.card .art .gl{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:130px}
+.card .art span{position:relative;font-size:11.5px;font-weight:600;background:rgba(0,0,0,.35);padding:4px 9px;border-radius:999px;backdrop-filter:blur(6px)}
+.card .meta{padding:12px 4px 2px}
+.card .meta b{display:block;font-size:15px}
+.card .meta small{font-size:12px;color:var(--muted)}
+.card .meta i{float:right;font-style:normal;font-size:11px;font-weight:700;background:var(--ink);color:#fff;padding:3px 8px;border-radius:999px}
+
+/* reels strip */
+.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:900px;margin-top:6vh}
+.reel{aspect-ratio:9/16;border-radius:14px;overflow:hidden;position:relative;background:linear-gradient(160deg,#1a2a2a,#0b0b0b);box-shadow:0 20px 40px rgba(0,0,0,.2)}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel .fb{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:14px;color:#fff}
+.reel .fb b{font-family:var(--arabic);font-size:34px;font-weight:400;color:var(--gold)}
+.reel .fb small{font-size:11px;opacity:.7}
+.reel .play{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);display:grid;place-items:center;align-self:center}
+.reel.has-video .fb{display:none}
+
+/* steps + faq */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:6vh}
+.step{background:#fbf9f2;border-radius:16px;padding:22px;min-height:280px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.step .n{font-family:var(--arabic);font-size:46px;color:var(--gold);line-height:1}
+.step h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1}
+.step p{font-size:13.5px;line-height:1.5;color:var(--muted);margin-top:8px;min-height:6em}
+details{border-bottom:1px solid rgba(0,0,0,.2);padding:20px 0;max-width:860px}
+details:first-of-type{border-top:1px solid rgba(0,0,0,.2)}
+summary{font-family:var(--serif);font-size:28px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--sans);font-weight:300}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--muted);line-height:1.6;font-size:15px;max-width:66ch}
+
+/* ================= CHAPTER stages ================= */
+.chapter{position:relative;z-index:1;height:360vh;margin-top:-100vh}
+.zoom{position:absolute;inset:-2%;transform-origin:50% 42%;will-change:transform}
+.zoom img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
+.zoom .fb{position:absolute;inset:0}
+.zoom.has-img .fb{display:none}
+.shade{background:linear-gradient(to top,rgba(0,0,0,.65),rgba(0,0,0,.08) 55%,rgba(0,0,0,.25));pointer-events:none}
+/* depth layers: cut-out figure + floating props */
+.plate-fig{position:absolute;right:3vw;bottom:0;height:86vh;z-index:3;pointer-events:none;will-change:transform;transform-origin:50% 100%;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.plate-fig img{height:100%;width:auto;display:block}
+#contact .plate-fig{right:-3vw;height:80vh}
+/* spinning astrolabe rings in the 50K scene (like Shopify's armillary sphere) */
+.armillary{position:absolute;left:36vw;top:6vh;width:24vw;aspect-ratio:1;perspective:1400px;opacity:0;z-index:2;pointer-events:none;will-change:transform,opacity}
+.armillary img{position:absolute;left:50%;top:50%;transform-style:preserve-3d;will-change:transform;filter:drop-shadow(0 0 18px rgba(255,210,140,.25))}
+.armillary img:nth-child(1){width:100%;margin:-50% 0 0 -50%}
+.armillary img:nth-child(2){width:70%;margin:-35% 0 0 -35%}
+.armillary img:nth-child(3){width:46%;margin:-23% 0 0 -23%}
+@media (max-width:900px){.armillary{left:40vw;top:8vh;width:46vw}}
+.prop{position:absolute;left:0;top:0;z-index:4;pointer-events:none;will-change:transform;filter:drop-shadow(0 26px 30px rgba(0,0,0,.42))}
+.prop img{width:100%;height:auto;display:block}
+.hprop{z-index:2;filter:drop-shadow(0 20px 26px rgba(40,20,10,.3))}
+.floaty{position:absolute;z-index:4;width:250px;background:rgba(252,250,245,.94);color:var(--ink);border-radius:14px;padding:14px;font-size:12.5px;line-height:1.4;
+  box-shadow:0 30px 60px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.15);will-change:transform;backdrop-filter:blur(10px)}
+.floaty .top{display:flex;align-items:center;gap:8px;font-weight:700;font-size:11.5px;margin-bottom:8px}
+.floaty .top em{width:18px;height:18px;border-radius:5px;background:var(--gold);display:inline-block}
+.floaty .top i{margin-left:auto;font-style:normal;font-weight:600;font-size:10px;padding:2px 7px;border-radius:999px;background:#ece7d8}
+.floaty .q{font-family:var(--serif);font-size:18px;line-height:1.1}
+.floaty .bar{height:6px;border-radius:9px;background:#ece7d8;margin-top:10px;overflow:hidden}
+.floaty .bar b{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#e7c98d)}
+.floaty .ok{color:#0f7a4d;font-weight:700}
+.floaty .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:6px}
+.floaty .thumbs span{aspect-ratio:9/12;border-radius:5px;background:linear-gradient(160deg,#3a2b17,#c9a45c)}
+.floaty .thumbs span:nth-child(2){background:linear-gradient(160deg,#102a3a,#5b8fb0)}
+.floaty .thumbs span:nth-child(3){background:linear-gradient(160deg,#2a0f14,#b4475a)}
+
+/* finale */
+/* contact: its own hero */
+#contact{height:440vh}
+.ccon{z-index:3;opacity:.9}
+.ccon>*{animation:none!important}
+.ccon.drawn>*{animation:draw 2.6s cubic-bezier(.65,0,.35,1) forwards!important}
+.cwrap{position:absolute;inset:0;z-index:6;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:0 4vw 7vh calc(var(--nav-w) + 3vw)}
+.ckicker{display:flex;gap:14px;align-items:center;font-size:13px;font-weight:600;letter-spacing:.02em;margin-bottom:3vh;opacity:0}
+.ckicker .ar{font-family:var(--arabic);color:var(--gold);font-size:18px;font-weight:400}
+.ckicker span:last-child{padding:6px 12px;border:1px solid rgba(255,255,255,.35);border-radius:999px;font-weight:500}
+.cmega{font-family:var(--sans);font-weight:700;font-size:clamp(72px,12.5vw,230px);line-height:.84;letter-spacing:-.065em;white-space:nowrap}
+.cmega .cl{display:block;overflow:hidden;padding-bottom:.06em}
+.cmega .cl>span{display:inline-block;will-change:transform}
+.cmega i{font-family:var(--serif);font-weight:400;letter-spacing:-.03em;color:var(--gold)}
+.cline{font-family:var(--serif);font-size:clamp(22px,2.4vw,40px);line-height:1.05;max-width:30ch;margin-top:3vh;opacity:0}
+.ccards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:5vh;max-width:1100px}
+.ccard{display:flex;flex-direction:column;gap:6px;padding:22px 22px 20px;border-radius:18px;text-decoration:none;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);opacity:0;transition:background .3s,transform .3s}
+.ccard:hover{background:rgba(255,255,255,.16)}
+.ccard small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.ccard b{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.3vw,38px);line-height:1}
+.ccard span{font-size:13px;opacity:.75}
+.ccard.primary{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.ccard.primary:hover{background:#d8b672}
+.ccard[hidden]{display:none}
+.site-foot{position:relative;z-index:10;background:#000;color:rgba(255,255,255,.5);font-size:12px;padding:26px 22px 26px calc(var(--nav-w) + 6vw);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.site-foot{align-items:center;color:#fff;font-size:15px;font-weight:700}
+.site-foot .fname{display:flex;align-items:center;gap:12px;letter-spacing:-.02em}
+.site-foot .fname img{height:40px;width:auto}
+
+/* split-word reveal */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.w>span{display:inline-block;transform:translateY(105%);transition:transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*38ms)}
+.in .w>span{transform:none}
+.wsw{display:inline-block;opacity:0;transform:translateY(30%) rotate(-6deg);transition:opacity .9s,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.in .wsw{opacity:1;transform:none}
+.fade{opacity:0;transform:translateY(24px);transition:opacity .9s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.fade.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  :root{--nav-w:0px}
+  .sidenav{display:none}
+  .topbar .hide-m{display:none}
+  .hfig{width:62vw;height:70vh}
+  .hfig.left{left:-16vw}.hfig.right{right:-16vw}
+  .c1fig{width:100vw;right:-10vw;opacity:.0}
+  .plate-fig{height:56vh;right:-8vw}
+  .prop{opacity:.85}
+  .mega{left:5vw;bottom:30vh;font-size:22vw}
+  .serifline{left:5vw;right:5vw;bottom:8vh}
+  .pin{padding:14vh 6vw 20vh}
+  .proof,.grid2{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .reels{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .fan{height:auto;display:flex;flex-direction:column;align-items:center;gap:16px}
+  .card{position:relative;left:auto;top:auto;margin:0;transform:none!important;width:100%;max-width:340px}
+  .floaty{width:200px;font-size:11.5px}
+  .floaty.m-hide{display:none}
+  .cwrap{padding:0 5vw 6vh}
+  .ccards{grid-template-columns:1fr}
+  .ccard{padding:16px}
+  .site-foot{padding-left:6vw}
+}
+@media (prefers-reduced-motion:reduce){
+  .w>span{transform:none;transition:none}
+  .fade{opacity:1;transform:none}
+}
+</style>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+</head>
+<body class="loading">
+
+<!-- ================= TOP BAR ================= -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="#hero" data-jump><img class="logo" src="../../assets/brand/logo.png" alt="Ruddam logo"><span>Ruddam</span></a>
+  <div class="right">
+    <a class="pill ghost hide-m" href="https://www.instagram.com/tareekh.anime/" target="_blank" rel="noopener" style="border-color:rgba(127,127,127,.5)">See our work</a>
+    <a class="pill" href="#contact" data-contact>Book a call</a>
+  </div>
+</header>
+
+<!-- ================= SIDE NAV ================= -->
+<aside class="sidenav" id="sidenav">
+  <div class="ed"><img src="../../assets/brand/logo.png" alt="" style="height:64px;width:auto;margin-bottom:10px;display:block">Ruddam</div>
+  <div>
+    <ol>
+      <li><a href="#proof" data-jump>Proof <span>١</span></a></li>
+      <li><a href="#work" data-jump>Portfolio <span>٢</span></a></li>
+      <li><a href="#story" data-jump>Storytelling <span>٣</span></a></li>
+            <li><a href="#process" data-jump>Process <span>٤</span></a></li><li><a href="#growth" data-jump>Growth <span>٥</span></a></li>
+      <li><a href="#contact" data-jump>Contact <span>٦</span></a></li>
+    </ol>
+    <small>© Ruddam 2026</small>
+  </div>
+</aside>
+
+<!-- ================= HERO ================= -->
+<section id="hero">
+  <div class="stage" id="heroStage">
+
+    <!-- painted scene -->
+    <div class="layer scene" id="scene" data-img="../../assets/hero/scene.jpg">
+      <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1b2f4e"/><stop offset=".45" stop-color="#4f6f8f"/><stop offset=".72" stop-color="#d9a56a"/><stop offset="1" stop-color="#e9c48a"/>
+          </linearGradient>
+          <filter id="blur30"><feGaussianBlur stdDeviation="28"/></filter>
+          <filter id="blur8"><feGaussianBlur stdDeviation="6"/></filter>
+          <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .18 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+          <mask id="moon"><rect width="1600" height="1000" fill="#fff"/><circle cx="1188" cy="168" r="44" fill="#000"/></mask>
+        </defs>
+        <rect width="1600" height="1000" fill="url(#sky)"/>
+        <g filter="url(#blur30)" opacity=".85">
+          <ellipse cx="300" cy="300" rx="320" ry="90" fill="#f4e4c8"/><ellipse cx="520" cy="240" rx="220" ry="70" fill="#fff2dc"/>
+          <ellipse cx="1150" cy="360" rx="380" ry="95" fill="#f0d9b5"/><ellipse cx="1380" cy="280" rx="200" ry="60" fill="#fbecd4"/>
+          <ellipse cx="800" cy="520" rx="520" ry="80" fill="#f3cf98"/>
+        </g>
+        <circle cx="1170" cy="170" r="48" fill="#fff6e2" mask="url(#moon)" opacity=".95"/>
+        <g fill="#2a2116" opacity=".7">
+          <path d="M1250 240 q10 -8 20 0 q10 -8 20 0 q-10 -3 -20 4 q-10 -7 -20 -4z"/><path d="M330 180 q8 -6 16 0 q8 -6 16 0 q-8 -2 -16 3 q-8 -5 -16 -3z"/>
+        </g>
+        <!-- far skyline -->
+        <g fill="#6d5a4a" opacity=".55" filter="url(#blur8)">
+          <path d="M0 760 L0 690 L120 690 L120 650 A70 70 0 0 1 260 650 L260 690 L420 690 L420 600 L432 560 L444 600 L444 690 L600 690 A110 110 0 0 1 820 690 L980 690 L980 610 L992 570 L1004 610 L1004 690 L1100 690 A80 80 0 0 1 1260 690 L1600 690 L1600 760Z"/>
+        </g>
+        <!-- near skyline: domes & minarets -->
+        <g fill="#2b2119">
+          <path d="M0 1000 L0 800 L60 800 L60 700 L70 640 L80 700 L80 800 L180 800 L180 760 A120 120 0 0 1 420 760 L420 800 L470 800 L470 560 L480 500 L490 560 L490 800 L560 800 L560 780 A60 60 0 0 1 680 780 L680 800 L1600 800 L1600 1000Z"/>
+          <path d="M1040 800 L1040 520 L1052 455 L1064 520 L1064 800Z"/>
+          <path d="M1120 800 L1120 740 A150 150 0 0 1 1420 740 L1420 800Z"/>
+          <path d="M1480 800 L1480 600 L1490 545 L1500 600 L1500 800Z"/>
+          <circle cx="480" cy="494" r="6"/><circle cx="1052" cy="449" r="6"/><circle cx="1270" cy="582" r="7"/>
+        </g>
+        <rect width="1600" height="1000" fill="#fff" filter="url(#grain)"/>
+      </svg>
+    </div>
+
+    <!-- the two figures reaching toward each other (cut-out PNGs) -->
+    <div class="hfig left" id="figL" data-img="../../assets/hero/left.png" data-name="Ertuğrul Ghazi" data-ar="أرطغرل"></div>
+    <div class="hfig right" id="figR" data-img="../../assets/hero/right.png" data-name="Salahuddin Ayyubi" data-ar="صلاح الدين"></div>
+
+    <div id="heroProps"></div>
+    <!-- portal (painting dissolves into the cosmos) -->
+    <canvas id="portal"></canvas>
+
+    <!-- chapter one: figure burns in -->
+    <div class="c1fig" id="c1fig" data-img="../../assets/figures/salahuddin.png" data-name="Salahuddin Ayyubi" data-ar="صلاح الدين"></div>
+    <div class="armillary" id="armillary" aria-hidden="true">
+      <img src="../../assets/figures/ring-1.png" alt=""><img src="../../assets/figures/ring-2.png" alt=""><img src="../../assets/figures/ring-3.png" alt="">
+    </div>
+    <h2 class="mega" id="c1title" style="transform:translateY(80vh)">50K</h2>
+    <p class="serifline" id="c1line"><span class="swash">F</span>ollowers in thirty days, on a page that started from nothing.</p>
+
+    <!-- loader layers -->
+    <div class="layer loader-bg" id="loaderBg"></div>
+    <svg class="construct" id="construct" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <circle pathLength="1" cx="800" cy="500" r="470"/>
+      <circle pathLength="1" cx="800" cy="500" r="290" class="g"/>
+      <rect pathLength="1" x="510" y="210" width="580" height="580"/>
+      <rect pathLength="1" x="510" y="210" width="580" height="580" transform="rotate(45 800 500)" class="g"/>
+      <line pathLength="1" x1="0" y1="500" x2="1600" y2="500"/>
+      <line pathLength="1" x1="800" y1="0" x2="800" y2="1000"/>
+      <line pathLength="1" x1="0" y1="0" x2="1600" y2="1000"/>
+      <line pathLength="1" x1="1600" y1="0" x2="0" y2="1000"/>
+      <circle pathLength="1" cx="1270" cy="500" r="180"/>
+      <circle pathLength="1" cx="330" cy="500" r="180"/>
+      <rect pathLength="1" x="1090" y="320" width="360" height="360"/>
+      <rect pathLength="1" x="150" y="320" width="360" height="360"/>
+      <path pathLength="1" d="M0 150 L1600 150 M0 850 L1600 850 M330 0 L330 1000 M1270 0 L1270 1000"/>
+      <path pathLength="1" class="g" d="M800 30 A470 470 0 0 1 1270 500 A470 470 0 0 1 800 970 A470 470 0 0 1 330 500 A470 470 0 0 1 800 30"/>
+    </svg>
+
+    <div class="frame" id="frame">
+      <i class="e t"></i><i class="e r"></i><i class="e b"></i><i class="e l"></i>
+      <div class="frame-in">
+        <div class="ftitle" id="ftitle"></div>
+        <div class="fmore" id="fmore">
+          <p>Islamic history, told for brands.<br>Built with AI. Proven at 50K.</p>
+          <ol>
+            <li><a href="#proof" data-jump>Proof <span>١</span></a></li>
+            <li><a href="#work" data-jump>Portfolio <span>٢</span></a></li>
+            <li><a href="#story" data-jump>Storytelling <span>٣</span></a></li>
+                        <li><a href="#process" data-jump>Process <span>٤</span></a></li><li><a href="#growth" data-jump>Growth <span>٥</span></a></li>
+            <li><a href="#contact" data-jump>Contact <span>٦</span></a></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <div class="cue" id="cue">Scroll</div>
+  </div>
+</section>
+
+<!-- ================= PAPER: proof + portfolio ================= -->
+<div class="paper-block" id="proof">
+  <div class="torn top"></div>
+  <div class="pin">
+    <div class="feature">
+      <h3 class="swash-h" data-split><span class="swash">O</span>ne page, one month</h3>
+      <div class="label fade">@tareekh.anime</div>
+      <p class="lead fade">We launched an anime-style Islamic history page from zero and grew it to 50,000 followers in 30 days, every reel made with our AI production pipeline.</p>
+      <a class="pill sm fade" href="https://www.instagram.com/tareekh.anime/" target="_blank" rel="noopener">Watch the reels ↗</a>
+      <div class="proof">
+        <div class="fade">
+          <div class="counter"><span id="count">0</span><sup>K</sup></div>
+          <div class="chips"><span>Followers</span><span>30 days</span><span>From zero</span></div>
+        </div>
+        <div class="stats fade">
+          <div><b>4</b><small>Pages built from scratch this year</small></div>
+          <div><b>30</b><small>Days to 50K on @tareekh.anime</small></div>
+          <div><b>1</b><small>Repeatable system, now available for your brand</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature" id="work" style="margin-bottom:6vh">
+      <h3 class="swash-h" data-split><span class="swash">A</span> playbook, run four times</h3>
+      <div class="label fade">2026 portfolio</div>
+      <p class="lead fade">Not a lucky hit. Every page below was built with the same research → script → AI production → distribution system.</p>
+      <div class="fan" id="fan">
+        <a class="card" data-x="-390" data-y="40" data-r="-15" href="https://www.instagram.com/tareekh.anime/" target="_blank" rel="noopener">
+          <div class="art" style="background:linear-gradient(150deg,#0f5a46,#c9a45c)"><div class="gl" style="font-family:var(--arabic);font-style:normal">ت</div><span>Islamic history · anime</span></div>
+          <div class="meta"><i>50K / 30d</i><b>@tareekh.anime</b><small>Our flagship</small></div>
+        </a>
+        <a class="card" data-x="-130" data-y="0" data-r="-5" href="https://www.instagram.com/cryptic.past/" target="_blank" rel="noopener">
+          <div class="art" style="background:linear-gradient(150deg,#1f3a8a,#7aa0c8)"><div class="gl">C</div><span>Lost history</span></div>
+          <div class="meta"><i>2026</i><b>@cryptic.past</b><small>Mysteries of the past</small></div>
+        </a>
+        <a class="card" data-x="130" data-y="0" data-r="5" href="https://www.instagram.com/suddenly.horror/" target="_blank" rel="noopener">
+          <div class="art" style="background:linear-gradient(150deg,#3a0d14,#b4475a)"><div class="gl">S</div><span>Horror shorts</span></div>
+          <div class="meta"><i>2026</i><b>@suddenly.horror</b><small>Short-form horror</small></div>
+        </a>
+        <a class="card" data-x="390" data-y="40" data-r="15" href="https://www.instagram.com/creepypasta.irl/" target="_blank" rel="noopener">
+          <div class="art" style="background:linear-gradient(150deg,#141414,#5b5b5b)"><div class="gl">C</div><span>Creepypasta</span></div>
+          <div class="meta"><i>2026</i><b>@creepypasta.irl</b><small>Stories, brought to life</small></div>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="torn bottom"></div>
+</div>
+
+<!-- ================= CHAPTER: STORYTELLING (Ibn Sina) ================= -->
+<section class="chapter" id="story" data-name="Ibn Sina" data-ar="ابن سينا" data-img="../../assets/story/bg.jpg" data-origin="50% 50%" data-fig="../../assets/story/figure.png" data-props="../../assets/story/prop-1.png,assets/story/prop-2.png,assets/story/prop-3.png" data-tint="#1d2a3a,#7b5a35">
+  <div class="stage">
+    <div class="zoom"></div>
+    <div class="layer shade"></div>
+    <div class="floaty" data-x="58" data-y="14" data-s="1.25" data-r="-3"><div class="top"><em></em>Script · Episode 03<i>Draft 3</i></div><div class="q">“In 1187, a city waited in silence for one man's decision…”</div></div>
+    <div class="floaty m-hide" data-x="74" data-y="52" data-s=".8" data-r="4"><div class="top"><em></em>Research notes<i>Sourced</i></div>Primary chronicles cross-checked.<br><span class="ok">✓ Popular myth flagged and removed</span></div>
+    <div class="floaty" data-x="42" data-y="78" data-s="1.6" data-r="2"><div class="top"><em></em>Hook test<i>A / B</i></div>Two openings, one winner.<div class="bar"><b style="width:72%"></b></div></div>
+    <h2 class="mega">Storytelling</h2>
+    <p class="serifline"><span class="swash">R</span>esearched like a scholar, written like a thriller.</p>
+  </div>
+</section>
+<div class="paper-block">
+  <div class="torn top"></div>
+  <div class="pin">
+    <div class="feature">
+      <h3 class="swash-h" data-split><span class="swash">S</span>ources first, vibes second</h3>
+      <div class="label fade">Research &amp; scripting</div>
+      <p class="lead fade">We dig through 1,400 years of Islamic history for the moments that make people stop, feel something and share, then tie them back to what your brand stands for.</p>
+      <div class="grid2">
+        <div class="fade"><b>Historical research</b><p>Every script is built on sources and fact-checked before production.</p></div>
+        <div class="fade"><b>Hook-first scripts</b><p>Openings written to win the first second of the scroll.</p></div>
+        <div class="fade"><b>Brand story mapping</b><p>We find the eras and figures that mirror your brand's values.</p></div>
+        <div class="fade"><b>Series formats</b><p>Episodic storytelling that brings followers back every week.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="torn bottom"></div>
+</div>
+
+<!-- ================= CHAPTER: PROCESS (Al-Jazari) ================= -->
+<section class="chapter" id="process" data-name="Al-Jazari" data-ar="الجزري" data-img="../../assets/process/bg.jpg" data-origin="52% 42%" data-fig="../../assets/process/figure.png" data-props="../../assets/process/prop-1.png,assets/process/prop-2.png,assets/process/prop-3.png" data-tint="#2a1a10,#b07a3a">
+  <div class="stage">
+    <div class="zoom"></div>
+    <div class="layer shade"></div>
+    <div class="floaty" data-x="60" data-y="12" data-s="1.1" data-r="3"><div class="top"><em></em>Storyboard<i>Shot 07 / 18</i></div>Wide · dawn · cavalry crest the ridge<div class="thumbs"><span></span><span></span><span></span></div></div>
+    <div class="floaty m-hide" data-x="76" data-y="48" data-s="1.5" data-r="-4"><div class="top"><em></em>Character lock<i>v2</i></div>Same face, armour and colours in every shot.<br><span class="ok">✓ Continuity check passed</span></div>
+    <div class="floaty" data-x="40" data-y="74" data-s=".85" data-r="-2"><div class="top"><em></em>Render<i>9:16</i></div>Edit, voiceover, score, captions.<div class="bar"><b style="width:100%"></b></div></div>
+    <h2 class="mega">Process</h2>
+    <p class="serifline"><span class="swash">A</span>n AI production line, directed by hand.</p>
+  </div>
+</section>
+<div class="paper-block">
+  <div class="torn top"></div>
+  <div class="pin">
+    <div class="feature">
+      <h3 class="swash-h" data-split><span class="swash">F</span>rom first call to first reel</h3>
+      <div class="steps">
+        <div class="step fade"><div class="n">١</div><div><h3>Discovery</h3><p>A 30-minute call about your brand, audience and goals.</p></div></div>
+        <div class="step fade"><div class="n">٢</div><div><h3>Story map</h3><p>We choose the eras, figures and formats that fit you, and write the first scripts.</p></div></div>
+        <div class="step fade"><div class="n">٣</div><div><h3>Production</h3><p>Our AI pipeline produces the reels. You review before anything goes live.</p></div></div>
+        <div class="step fade"><div class="n">٤</div><div><h3>Growth</h3><p>We publish, measure and double down on what works, every week.</p></div></div>
+      </div>
+    </div>
+
+    <div class="feature" style="margin-bottom:6vh">
+      <h3 class="swash-h" data-split><span class="swash">C</span>inema, at the speed of social</h3>
+      <div class="label fade">AI production</div>
+      <p class="lead fade">Script to cinematic anime-grade reel: locked character designs, consistent worlds and shot-by-shot storyboards. Studio quality without studio timelines.</p>
+      <div class="reels">
+        <div class="reel fade" data-video="../../assets/reels/1.mp4"><div class="fb"><small>@tareekh.anime</small><div class="play">▶</div><b>صلاح الدين</b></div></div>
+        <div class="reel fade" data-video="../../assets/reels/2.mp4"><div class="fb"><small>@tareekh.anime</small><div class="play">▶</div><b>أرطغرل</b></div></div>
+        <div class="reel fade" data-video="../../assets/reels/3.mp4"><div class="fb"><small>@tareekh.anime</small><div class="play">▶</div><b>الأندلس</b></div></div>
+      </div>
+      <div class="grid2">
+        <div class="fade"><b>Cinematic storyboards</b><p>Every reel is planned shot by shot before a single frame is made.</p></div>
+        <div class="fade"><b>Consistent characters</b><p>Locked designs so your series looks like one world, not random AI.</p></div>
+        <div class="fade"><b>Edit &amp; sound</b><p>Voiceover, music and captions, finished and ready to post.</p></div>
+        <div class="fade"><b>Respectful by design</b><p>No depictions of prophets or Sahaba. You approve everything.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="torn bottom"></div>
+</div>
+
+<!-- ================= CHAPTER: GROWTH (Ibn Battuta) ================= -->
+<section class="chapter" id="growth" data-name="Ibn Battuta" data-ar="ابن بطوطة" data-img="../../assets/growth/bg.jpg" data-origin="30% 52%" data-fig="../../assets/growth/figure.png" data-props="../../assets/growth/prop-1.png,assets/growth/prop-2.png,assets/growth/prop-3.png" data-tint="#14303a,#c08a4a">
+  <div class="stage">
+    <div class="zoom"></div>
+    <div class="layer shade"></div>
+    <div class="floaty" data-x="62" data-y="16" data-s="1.4" data-r="-3"><div class="top"><em></em>Scheduled<i>Reels</i></div>Episode 04 goes live Friday, 7 pm.</div>
+    <div class="floaty m-hide" data-x="44" data-y="56" data-s=".9" data-r="3"><div class="top"><em></em>Format test<i>Week 2</i></div>Cold open vs. narrator intro<div class="bar"><b style="width:64%"></b></div></div>
+    <div class="floaty" data-x="74" data-y="80" data-s="1.2" data-r="2"><div class="top"><em></em>Monthly report<i>Ready</i></div>What worked, what's next, what we're doubling down on.</div>
+    <h2 class="mega">Growth</h2>
+    <p class="serifline"><span class="swash">C</span>ontent that travels further than you'd think.</p>
+  </div>
+</section>
+<div class="paper-block">
+  <div class="torn top"></div>
+  <div class="pin">
+    <div class="feature">
+      <h3 class="swash-h" data-split><span class="swash">P</span>ost, test, double down</h3>
+      <div class="label fade">Distribution</div>
+      <p class="lead fade">Great content is half the job. We publish, measure and iterate on hooks, formats and timing, the same loop that took a brand-new page to 50K in a month.</p>
+      <div class="grid2">
+        <div class="fade"><b>Multi-platform</b><p>Instagram Reels, TikTok and YouTube Shorts from every production.</p></div>
+        <div class="fade"><b>Hook &amp; format testing</b><p>Weekly experiments so the page keeps learning.</p></div>
+        <div class="fade"><b>Community</b><p>Comments and DMs turned into the next episode's ideas.</p></div>
+        <div class="fade"><b>Monthly reporting</b><p>Plain-English reports: what grew, why, and what's next.</p></div>
+      </div>
+    </div>
+
+    <div class="feature" style="margin-bottom:4vh">
+      <h3 class="swash-h" data-split><span class="swash">A</span>sked &amp; answered</h3>
+      <details class="fade"><summary>Is the history accurate?</summary><p>Yes. Every script is researched from historical sources and checked before production. We flag popular myths instead of repeating them.</p></details>
+      <details class="fade"><summary>How do you handle Islamic sensitivities?</summary><p>We never depict prophets or the Sahaba, and keep visuals and music choices respectful. You approve every piece before it goes live.</p></details>
+      <details class="fade"><summary>What does “made with AI” mean for quality?</summary><p>AI is our production engine, not our storyteller. Research, scripting, direction and editing are done by people. AI lets us produce cinematic visuals at a speed and cost traditional animation can't match.</p></details>
+      <details class="fade"><summary>Do you post on our account or build a new page?</summary><p>Either. We can produce for your existing channels, or launch and grow a dedicated history page that your brand owns.</p></details>
+    </div>
+  </div>
+  <div class="torn bottom"></div>
+</div>
+
+<!-- ================= CONTACT (its own hero) ================= -->
+<section class="chapter contact" id="contact" data-name="Salahuddin Ayyubi" data-ar="صلاح الدين" data-img="../../assets/contact/bg.jpg" data-origin="50% 57%" data-fig="../../assets/contact/figure.png" data-props="../../assets/contact/prop-1.png,assets/contact/prop-2.png" data-tint="#0b0f1e,#8a6a3a">
+  <div class="stage">
+    <div class="zoom"></div>
+    <div class="layer shade" style="background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.35) 60%,rgba(0,0,0,.5))"></div>
+    <svg class="construct ccon" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <circle pathLength="1" cx="800" cy="500" r="470" class="g"/>
+      <rect pathLength="1" x="510" y="210" width="580" height="580"/>
+      <rect pathLength="1" x="510" y="210" width="580" height="580" transform="rotate(45 800 500)" class="g"/>
+      <line pathLength="1" x1="0" y1="500" x2="1600" y2="500"/>
+      <line pathLength="1" x1="0" y1="0" x2="1600" y2="1000"/>
+      <line pathLength="1" x1="1600" y1="0" x2="0" y2="1000"/>
+      <circle pathLength="1" cx="800" cy="500" r="290"/>
+    </svg>
+    <div class="cwrap">
+      <div class="ckicker"><span>Contact</span><span class="ar">٦</span><span>Now booking brands for 2027</span></div>
+      <h2 class="cmega"><span class="cl"><span>Let's make</span></span><span class="cl"><span>your <i>history.</i></span></span></h2>
+      <p class="cline"><span class="swash">Y</span>our brand has a story. We'll research it, film it with AI and put it in front of people who care.</p>
+      <div class="ccards">
+        <a class="ccard primary" href="#contact" data-contact><small>Fastest</small><b>Book a strategy call</b><span>30 minutes, free, no pitch deck needed →</span></a>
+        <a class="ccard" href="https://www.instagram.com/tareekh.anime/" target="_blank" rel="noopener" data-ig><small>Instagram</small><b>DM us</b><span>@tareekh.anime ↗</span></a>
+        <a class="ccard" href="#contact" data-email hidden><small>Email</small><b>Write to us</b><span data-email-text></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="site-foot"><span class="fname"><img src="../../assets/brand/logo.png" alt="">Ruddam</span><a class="pill" href="https://www.instagram.com/tareekh.anime/" target="_blank" rel="noopener">Contact us</a></footer>
+
+<script>
+/* ===================== CONFIG — edit me ===================== */
+const CONFIG = {
+  contactUrl: "#contact",  // e.g. "https://calendly.com/you/30min" or "https://wa.me/15551234567"
+  email: ""                // e.g. "hello@yourdomain.com" (leave empty to hide the email card)
+};
+if (CONFIG.email) { const e = document.querySelector('[data-email]'); e.hidden = false; e.href = 'mailto:' + CONFIG.email; e.querySelector('[data-email-text]').textContent = CONFIG.email + ' →'; }
+/* ============================================================ */
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const range = (v, a, b) => clamp((v - a) / (b - a));
+const lerp = (a, b, t) => a + (b - a) * t;
+const eOut = t => 1 - Math.pow(1 - t, 3);
+const eIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+let W = innerWidth, H = innerHeight;
+
+/* contact links */
+$$('[data-contact]').forEach(a => { if (CONFIG.contactUrl !== '#contact') { a.href = CONFIG.contactUrl; a.target = '_blank'; } });
+
+/* ---------- fallbacks (shown until real images are dropped in) ---------- */
+let uid = 0;
+const archSVG = (ar, name, tint) => {
+  const [c1, c2] = (tint || '#1b1712,#7b5a35').split(','); name = name; const k = ++uid;
+  return `<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%">
+  <defs><radialGradient id="r${k}" cx="50%" cy="42%" r="75%"><stop offset="0" stop-color="${c2}"/><stop offset="1" stop-color="${c1}"/></radialGradient>
+  <pattern id="p${k}" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M30 0 L60 30 L30 60 L0 30Z M30 12 L48 30 L30 48 L12 30Z" fill="none" stroke="rgba(201,164,92,.18)" stroke-width="1"/></pattern></defs>
+  <rect width="1600" height="1000" fill="url(#r${k})"/><rect width="1600" height="1000" fill="url(#p${k})" opacity=".55"/>
+  <g fill="none" stroke="#c9a45c" stroke-width="2" opacity=".85">
+    <path d="M560 1000 L560 420 Q560 230 800 120 Q1040 230 1040 420 L1040 1000"/>
+    <path d="M610 1000 L610 430 Q610 270 800 175 Q990 270 990 430 L990 1000" opacity=".6"/>
+    <path d="M660 1000 L660 440 Q660 310 800 230 Q940 310 940 440 L940 1000" opacity=".4"/>
+  </g>
+  <path d="M660 1000 L660 440 Q660 310 800 230 Q940 310 940 440 L940 1000Z" fill="rgba(0,0,0,.35)"/>
+  <circle cx="800" cy="470" r="70" fill="none" stroke="#c9a45c" stroke-width="1.5" opacity=".7"/>
+  <rect x="750" y="420" width="100" height="100" fill="none" stroke="#c9a45c" stroke-width="1.5" opacity=".7"/>
+  <rect x="750" y="420" width="100" height="100" transform="rotate(45 800 470)" fill="none" stroke="#c9a45c" stroke-width="1.5" opacity=".7"/>
+  <text x="800" y="690" text-anchor="middle" font-family="Amiri" font-size="64" fill="#e8d3a4">${ar}</text>
+  <text x="800" y="740" text-anchor="middle" font-family="Inter" font-size="16" letter-spacing="5" fill="rgba(232,211,164,.6)">${name.toUpperCase()}</text></svg>`;
+};
+const figSVG = (ar, name) => `<svg viewBox="0 0 300 600" preserveAspectRatio="xMidYMax meet" style="width:100%;height:100%">
+  <path d="M20 600 L20 190 Q20 60 150 10 Q280 60 280 190 L280 600" fill="rgba(20,14,8,.55)" stroke="#c9a45c" stroke-width="2"/>
+  <path d="M45 600 L45 200 Q45 90 150 45 Q255 90 255 200 L255 600" fill="none" stroke="#c9a45c" stroke-width="1" opacity=".5"/>
+  <text x="150" y="330" text-anchor="middle" font-family="Amiri" font-size="44" fill="#e8d3a4">${ar}</text>
+  <text x="150" y="365" text-anchor="middle" font-family="Inter" font-size="11" letter-spacing="3" fill="rgba(232,211,164,.65)">${name.toUpperCase()}</text></svg>`;
+
+function tryImage(el, src, onOk) {
+  const img = new Image(); img.alt = el.dataset.name || '';
+  img.onload = () => { el.appendChild(img); el.classList.add('has-img'); onOk && onOk(); };
+  img.src = src;
+}
+['figL', 'figR', 'c1fig'].forEach(id => {
+  const el = document.getElementById(id);
+  el.insertAdjacentHTML('beforeend', `<div class="fb">${id === 'c1fig' ? archSVG(el.dataset.ar, el.dataset.name, '#050508,#1a1a2e').replace('<rect width="1600" height="1000" fill="url', '<rect width="0" height="0" fill="url') : figSVG(el.dataset.ar, el.dataset.name)}</div>`);
+  tryImage(el, el.dataset.img);
+});
+tryImage($('#scene'), $('#scene').dataset.img, () => $('#scene svg').remove());
+/* prop layout per scene: [x vw, y vh, width vw, speed, base rotation, spin per screen, (swing)] */
+const LAYOUT = {
+  hero:    [[29, -4, 5.5, 1.0, -18, 40], [61, -10, 8, .8, 12, -30], [47, 30, 5, 1.4, -25, 55]],
+  story:   [[15, 12, 13, 1.4, -10, 14], [47, 4, 6, .8, 18, -26], [34, 50, 10, 1.9, -8, 20]],
+  process: [[16, 10, 12, 1.3, 0, 150], [46, 3, 10, .9, -8, -24], [35, 50, 11, 1.8, 8, 20]],
+  growth:  [[15, 10, 12, 1.4, -10, 14], [47, 4, 6, .8, 14, -40], [34, 48, 13, 1.9, -12, 10]],
+  contact: [[62, -4, 7, .5, 0, 0, 1], [44, 22, 12, 1.1, -12, 16]]
+};
+function addProps(host, list, key, cls) {
+  return list.map((src, i) => {
+    const [x, y, w, sp, r, spin, swing] = LAYOUT[key][i] || [20 + i * 20, 20, 8, 1, 0, 10];
+    const el = document.createElement('div');
+    el.className = 'prop ' + (cls || '');
+    el.style.width = w + 'vw';
+    const img = new Image(); img.alt = ''; img.onload = () => el.appendChild(img); img.src = src;
+    host.appendChild(el);
+    return { el, x, y, sp, r, spin, swing: !!swing };
+  });
+}
+$$('.chapter').forEach(ch => {
+  const z = $('.zoom', ch);
+  z.innerHTML = `<div class="fb">${archSVG(ch.dataset.ar, ch.dataset.name, ch.dataset.tint)}</div>`;
+  if (ch.dataset.origin) z.style.transformOrigin = ch.dataset.origin;
+  tryImage(z, ch.dataset.img);
+  const stage = $('.stage', ch), shade = $('.shade', ch);
+  if (ch.dataset.fig) {
+    const f = document.createElement('div'); f.className = 'plate-fig';
+    const img = new Image(); img.alt = ch.dataset.name; img.onload = () => { f.appendChild(img); shade.after(f); }; img.src = ch.dataset.fig;
+    ch._fig = f;
+  }
+  if (ch.dataset.props) {
+    const holder = document.createElement('div'); holder.className = 'layer'; holder.style.zIndex = 4; holder.style.pointerEvents = 'none';
+    (ch._fig ? shade : shade).after(holder);
+    ch._props = addProps(holder, ch.dataset.props.split(','), ch.id);
+  }
+});
+const heroProps = addProps($('#heroProps'), ['../../assets/hero/prop-1.png', '../../assets/hero/prop-2.png', '../../assets/hero/prop-3.png'], 'hero', 'hprop');
+/* gentle mouse parallax (adds to the scroll motion) */
+let mx = 0, my = 0, tmx = 0, tmy = 0;
+addEventListener('pointermove', e => { tmx = e.clientX / W * 2 - 1; tmy = e.clientY / H * 2 - 1; }, { passive: true });
+function placeProps(list, prog, vhPerProg, depth) {
+  list.forEach(p => {
+    const yy = p.y + 45 - prog * vhPerProg * p.sp;
+    const rot = p.swing ? p.r + Math.sin(performance.now() / 900) * 6 : p.r + prog * p.spin;
+    p.el.style.transform = `translate3d(calc(${p.x}vw + ${mx * depth * p.sp}px), calc(${yy}vh + ${my * depth * .6 * p.sp}px), 0) rotate(${rot}deg)`;
+  });
+}
+$$('.reel').forEach(r => {
+  const v = document.createElement('video');
+  Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, preload: 'metadata' });
+  v.onloadeddata = () => { r.prepend(v); r.classList.add('has-video'); v.play().catch(() => {}); };
+  v.src = r.dataset.video;
+});
+
+/* ---------- torn paper edges ---------- */
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function tornSVG(seed) {
+  const r = rng(seed), w = 1440, h = 80, base = 42; let y = base, pts = [], fib = [];
+  for (let x = 0; x <= w; x += 5) {
+    y += (r() - .5) * 9 + (base - y) * .08;
+    if (r() < .04) y += (r() - .5) * 22;
+    y = clamp(y, 10, h - 12);
+    pts.push(`${x},${y.toFixed(1)}`); fib.push(`${x},${(y - 2 - r() * 4).toFixed(1)}`);
+  }
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="M0,${h} L${fib.join(' L')} L${w},${h}Z" fill="var(--fiber)"/><path d="M0,${h} L${pts.join(' L')} L${w},${h}Z" fill="var(--paper)"/></svg>`;
+}
+$$('.torn').forEach((t, i) => t.innerHTML = tornSVG(17 + i * 31));
+
+/* ---------- split headings into masked words ---------- */
+$$('[data-split]').forEach(el => {
+  let i = 0; const out = [];
+  el.childNodes.forEach(n => {
+    if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach(t => out.push(/^\s+$/.test(t) ? t : t ? `<span class="w"><span style="--i:${i++}">${t}</span></span>` : ''));
+    else out.push(`<span class="wsw" style="--i:${i++}">${n.outerHTML}</span>`);
+  });
+  el.innerHTML = out.join('');
+});
+
+/* ---------- loader title ---------- */
+(() => {
+  let d = 1000;
+  $('#ftitle').innerHTML = `<span class="ch flogo" style="transition-delay:${d}ms"><img src="../../assets/brand/logo.png" alt="Ruddam"></span><br>` +
+    'Ruddam'.split('').map(t => `<span class="ch" style="transition-delay:${(d += 70)}ms">${t}</span>`).join('');
+})();
+
+/* ---------- portal: starfield + dissolving ring ---------- */
+const cv = $('#portal'), ctx = cv.getContext('2d');
+let DPR = Math.min(devicePixelRatio || 1, 1.5), space, flares = [], edge = [], dust = [];
+const cosmosImg = new Image();
+cosmosImg.onload = () => buildSpace();
+cosmosImg.src = '../../assets/hero/cosmos.jpg';
+function buildSpace() {
+  cv.width = W * DPR; cv.height = H * DPR;
+  space = document.createElement('canvas'); space.width = cv.width; space.height = cv.height;
+  const s = space.getContext('2d'), w = space.width, h = space.height, r = rng(7);
+  s.fillStyle = '#04040a'; s.fillRect(0, 0, w, h);
+  const painted = cosmosImg.complete && cosmosImg.naturalWidth;
+  if (painted) {   // painted cosmos (assets/hero/cosmos.jpg), drawn "cover"
+    const k = Math.max(w / cosmosImg.naturalWidth, h / cosmosImg.naturalHeight), iw = cosmosImg.naturalWidth * k, ih = cosmosImg.naturalHeight * k;
+    s.drawImage(cosmosImg, (w - iw) / 2, (h - ih) / 2, iw, ih);
+    s.fillStyle = 'rgba(4,4,10,.18)'; s.fillRect(0, 0, w, h);
+  } else [['rgba(40,60,140,.35)', .25, .35, .6], ['rgba(110,50,120,.22)', .7, .3, .5], ['rgba(20,110,120,.18)', .55, .8, .55], ['rgba(201,164,92,.10)', .35, .7, .4]].forEach(([c, x, y, rr]) => {
+    const g = s.createRadialGradient(x * w, y * h, 0, x * w, y * h, rr * Math.max(w, h)); g.addColorStop(0, c); g.addColorStop(1, 'transparent'); s.fillStyle = g; s.fillRect(0, 0, w, h);
+  });
+  for (let i = 0; i < (painted ? 250 : 1400); i++) { const a = r() ** 2.2; s.fillStyle = `rgba(255,${240 + r() * 15 | 0},${215 + r() * 40 | 0},${.15 + a * .85})`; s.beginPath(); s.arc(r() * w, r() * h, (.3 + a * 1.4) * DPR, 0, 6.283); s.fill(); }
+  flares = Array.from({ length: painted ? 12 : 26 }, () => ({ x: r() * w, y: r() * h, l: (6 + r() * 22) * DPR, t: r() * 6.28, s: .6 + r() * 1.4 }));
+  edge = Array.from({ length: 420 }, () => ({ a: r() * 6.283, d: (r() - .5) * 26 * DPR, z: (.4 + r() * 1.8) * DPR, t: r() * 6.28, c: r() < .25 ? '180,210,255' : r() < .4 ? '255,220,160' : '255,255,255' }));
+  dust = Array.from({ length: 260 }, () => ({ a: r() * 6.283, o: r() * 140 * DPR, z: (.3 + r() * 1.2) * DPR, t: r() * 6.28 }));
+}
+const noise = (a, t) => Math.sin(a * 3 + t * .7) * .5 + Math.sin(a * 7 - t * 1.1) * .3 + Math.sin(a * 13 + t * 1.9) * .2;
+function drawFlare(x, y, l, alpha) {
+  ctx.strokeStyle = `rgba(255,250,235,${alpha})`; ctx.lineWidth = DPR * .8;
+  ctx.beginPath(); ctx.moveTo(x - l, y); ctx.lineTo(x + l, y); ctx.moveTo(x, y - l); ctx.lineTo(x, y + l); ctx.stroke();
+  const g = ctx.createRadialGradient(x, y, 0, x, y, l * .35); g.addColorStop(0, `rgba(255,255,255,${alpha})`); g.addColorStop(1, 'transparent'); ctx.fillStyle = g; ctx.fillRect(x - l, y - l, l * 2, l * 2);
+}
+let portalP = 0;
+function drawPortal(t) {
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  if (portalP <= 0.001) return;
+  const cx = cv.width * .5, cy = cv.height * .44;
+  const maxR = Math.hypot(cv.width * .55, cv.height * .6) * 1.15;
+  const R = eIO(portalP) * maxR, N = 120, pts = [];
+  for (let i = 0; i <= N; i++) { const a = i / N * 6.283; const rr = R * (1 + .13 * noise(a, t) * (1 - portalP * .6)); pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]); }
+  ctx.save(); ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.clip();
+  ctx.drawImage(space, 0, 0);
+  flares.forEach(f => drawFlare(f.x, f.y, f.l, .35 + .35 * Math.sin(t * f.s + f.t)));
+  ctx.restore();
+  if (portalP < .985) {
+    ctx.globalCompositeOperation = 'lighter';
+    // glow along the rim
+    ctx.lineWidth = 10 * DPR; ctx.strokeStyle = 'rgba(190,215,255,.16)'; ctx.shadowColor = 'rgba(200,225,255,.9)'; ctx.shadowBlur = 30 * DPR;
+    ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.shadowBlur = 0;
+    // sparkling particles on the edge
+    edge.forEach(p => {
+      const rr = R * (1 + .13 * noise(p.a, t) * (1 - portalP * .6)) + p.d;
+      const x = cx + Math.cos(p.a) * rr, y = cy + Math.sin(p.a) * rr, al = .45 + .55 * Math.sin(t * 3 + p.t);
+      ctx.fillStyle = `rgba(${p.c},${al})`; ctx.beginPath(); ctx.arc(x, y, p.z, 0, 6.283); ctx.fill();
+    });
+    // dust breaking off the painting
+    dust.forEach(p => {
+      const rr = R * (1 + .13 * noise(p.a, t)) + p.o * (.4 + .6 * ((t * .15 + p.t) % 1)), x = cx + Math.cos(p.a) * rr, y = cy + Math.sin(p.a) * rr;
+      ctx.fillStyle = `rgba(255,245,230,${.5 * (1 - p.o / (140 * DPR))})`; ctx.fillRect(x, y, p.z, p.z);
+    });
+    for (let i = 0; i < 7; i++) { const a = i * .9 + t * .2, rr = R + Math.sin(t * 2 + i) * 6 * DPR; drawFlare(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, (14 + 10 * Math.sin(t * 3 + i)) * DPR, .8); }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+}
+
+/* ---------- smooth scroll (Lenis) ---------- */
+let lenis = null;
+function startLenis() {
+  if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    lenis = new Lenis({ lerp: .085, wheelMultiplier: .9 });
+    lenis.stop();
+  }
+}
+$$('[data-jump]').forEach(a => a.addEventListener('click', e => {
+  const t = document.querySelector(a.getAttribute('href')); if (!t) return; e.preventDefault();
+  let y = t.getBoundingClientRect().top + scrollY;
+  if (t.classList.contains('chapter')) y += H * 1.05;          // land when the scene is revealed
+  if (t.id === 'proof') y = $('#proof').offsetTop + H * .1;
+  if (t.id === 'contact') y = $('#contact').offsetTop + H * 2.2;
+  lenis ? lenis.scrollTo(y, { duration: 1.6 }) : scrollTo({ top: y, behavior: 'smooth' });
+}));
+
+/* ---------- reveal-on-view ---------- */
+let counted = false;
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
+  if (e.target.contains($('#count')) && !counted) {
+    counted = true; const el = $('#count'), t0 = performance.now();
+    (function tick(t) { const k = clamp((t - t0) / 1800); el.textContent = Math.round(50 * eOut(k)); if (k < 1) requestAnimationFrame(tick); })(t0);
+  }
+}), { threshold: .25, rootMargin: '0px 0px -8% 0px' });
+$$('[data-split], .fade').forEach(el => io.observe(el));
+
+/* ---------- scroll choreography ---------- */
+const hero = $('#hero'), scene = $('#scene'), figL = $('#figL'), figR = $('#figR'), loaderBg = $('#loaderBg'), construct = $('#construct'),
+      frame = $('#frame'), ftitle = $('#ftitle'), fmore = $('#fmore'), cue = $('#cue'), c1fig = $('#c1fig'), c1title = $('#c1title'), c1line = $('#c1line'),
+      sidenav = $('#sidenav'), topbar = $('#topbar'), fan = $('#fan'), papers = $$('.paper-block');
+const chapters = $$('.chapter:not(.contact)').map(ch => ({ el: ch, zoom: $('.zoom', ch), mega: $('.mega', ch), line: $('.serifline', ch), cta: $('.cta', ch), floats: $$('.floaty', ch), fig: ch._fig, props: ch._props || [] }));
+
+const contact = { fig: $('#contact')._fig, props: $('#contact')._props || [], el: $('#contact'), zoom: $('#contact .zoom'), con: $('#contact .ccon'), kick: $('#contact .ckicker'), lines: $$('#contact .cl>span'), line: $('#contact .cline'), cards: $$('#contact .ccard') };
+function figMotion(f, ls, from) {
+  if (!f) return;
+  const e = eOut(range(ls, -.1, 1.3));
+  f.style.transform = `translate3d(calc(${lerp(from, 0, e)}vw + ${mx * 22}px), calc(${lerp(14, 0, e) - Math.max(0, ls - 1.3) * 9}vh + ${my * 10}px), 0) scale(${lerp(1.2, 1, e)})`;
+}
+function update(t) {
+  const y = scrollY, s = y / H, mobile = W < 900;
+  mx += (tmx - mx) * .06; my += (tmy - my) * .06;
+
+  /* HERO timeline (s = viewport-heights scrolled) */
+  if (s < 7) {
+    const a = range(s, 0, .55);
+    loaderBg.style.opacity = 1 - eOut(a);
+    construct.style.opacity = 1 - eOut(range(s, 0, .4));
+    scene.style.transform = `translate3d(${-mx * 12}px, ${-my * 8}px, 0) scale(${lerp(1.18, 1.03, eOut(range(s, 0, 1.2)))})`;
+    fmore.style.opacity = eOut(range(s, .05, .3));
+    ftitle.style.transform = `translateY(${-eOut(range(s, .02, .3)) * 0}px)`;
+    frame.style.transform = `translate(-50%, calc(-50% - ${Math.max(0, s - .38) * H}px))`;
+    cue.style.opacity = document.body.classList.contains('go') ? 1 - range(s, 0, .15) : 0;
+
+    const d = eIO(range(s, .2, 2.6)), sp = mobile ? .7 : 1;
+    figL.style.transform = `translate3d(calc(${lerp(-12, 6, d) * sp}vw + ${mx * 26}px), calc(${lerp(8, -2, d) + Math.sin(t / 1400) * .8}vh + ${my * 12}px), 0) rotate(${lerp(-5, 2, d)}deg)`;
+    figR.style.transform = `translate3d(calc(${lerp(12, -6, d) * sp}vw + ${mx * 26}px), calc(${lerp(6, -3, d) + Math.cos(t / 1500) * .8}vh + ${my * 12}px), 0) rotate(${lerp(5, -2, d)}deg)`;
+    placeProps(heroProps, s, 22, 45);
+
+    portalP = range(s, 1.7, 3.3);
+    const hideScene = portalP >= 1;
+    scene.style.visibility = figL.style.visibility = figR.style.visibility = $('#heroProps').style.visibility = hideScene ? 'hidden' : 'visible';
+
+    const b = range(s, 3.05, 4.0);
+    c1fig.style.opacity = mobile ? b * .45 : clamp(b * 1.6);
+    c1fig.style.filter = `brightness(${lerp(5, 1, eOut(b))}) contrast(${lerp(.6, 1, b)}) blur(${lerp(6, 0, eOut(b))}px)`;
+    c1fig.style.transform = `translate3d(calc(${lerp(6, 0, eOut(b))}vw + ${mx * 20}px), calc(${Math.sin(t / 1600) * .6 - Math.max(0, s - 4.6) * 6}vh + ${my * 10}px), 0) scale(${lerp(1.08, 1, eOut(b))})`;
+    const arm = $('#armillary'), ab = eOut(range(s, 3.25, 4.1)), sec = t / 1000;
+    arm.style.opacity = ab;
+    arm.style.transform = `translate3d(${mx * 30}px, calc(${(1 - ab) * 18 + Math.sin(sec * .7) * 1.2 - Math.max(0, s - 4.6) * 10}vh + ${my * 14}px), 0) scale(${lerp(.7, 1, ab)})`;
+    const [r1, r2, r3] = arm.children;
+    r1.style.transform = `rotateX(64deg) rotateZ(${sec * 14 + s * 40}deg)`;
+    r2.style.transform = `rotateY(${sec * 22 + s * 60}deg) rotateZ(20deg)`;
+    r3.style.transform = `rotateX(${sec * 30 + s * 30}deg) rotateY(38deg)`;
+    const m = eOut(range(s, 3.55, 4.4));
+    c1title.style.transform = `translateY(${lerp(80, 0, m)}vh) translateY(${-Math.max(0, s - 5.0) * .35 * H}px)`;
+    const l = eOut(range(s, 4.05, 4.7));
+    c1line.style.opacity = l; c1line.style.transform = `translateY(${(1 - l) * 40}px)`;
+  }
+
+  /* chapters: scene zooms out from a detail, title rises, cards drift */
+  chapters.forEach(c => {
+    const r = c.el.getBoundingClientRect(); if (r.bottom < -H || r.top > H) return;
+    const ls = -r.top / H;   // 0 when pinned (hidden under paper), ~1 when fully revealed
+    const z = eOut(range(ls, -.2, 1.5));
+    c.zoom.style.transform = `translate3d(${-mx * 14}px, ${-my * 9}px, 0) scale(${lerp(2.1, 1.04, z)})`;
+    figMotion(c.fig, ls, 9);
+    placeProps(c.props, ls, 42, 40);
+    const m = eOut(range(ls, .45, 1.15));
+    c.mega.style.transform = `translateY(${lerp(75, 0, m)}vh) translateY(${-Math.max(0, ls - 1.4) * .35 * H}px)`;
+    const l = eOut(range(ls, .85, 1.35));
+    c.line.style.opacity = l; c.line.style.transform = `translateY(${(1 - l) * 40}px)`;
+    if (c.cta) { c.cta.style.opacity = l; c.cta.style.transform = `translateY(${(1 - l) * 30}px)`; }
+    c.floats.forEach(f => {
+      const sp = +f.dataset.s, yy = (+f.dataset.y + 70) - ls * 55 * sp;
+      f.style.left = (mobile ? Math.min(+f.dataset.x, 50) : +f.dataset.x) + 'vw';
+      f.style.transform = `translate3d(0, ${yy}vh, 0) rotate(${+f.dataset.r * (1 - ls * .4)}deg)`;
+    });
+  });
+
+  /* contact hero */
+  {
+    const r = contact.el.getBoundingClientRect();
+    if (r.top < H && r.bottom > 0) {
+      const ls = -r.top / H;
+      contact.zoom.style.transform = `translate3d(${-mx * 14}px, ${-my * 9}px, 0) scale(${lerp(2.2, 1.05, eOut(range(ls, -.2, 1.6)))})`;
+      figMotion(contact.fig, ls, 10);
+      placeProps(contact.props, ls, 30, 40);
+      contact.con.classList.toggle('drawn', ls > .15);
+      contact.con.style.opacity = .9 - range(ls, 1.4, 2.2) * .5;
+      const k = eOut(range(ls, .55, 1.05));
+      contact.kick.style.opacity = k; contact.kick.style.transform = `translateY(${(1 - k) * 30}px)`;
+      contact.lines.forEach((l, i) => l.style.transform = `translateY(${(1 - eOut(range(ls, .6 + i * .14, 1.2 + i * .14))) * 105}%)`);
+      const c = eOut(range(ls, 1.05, 1.45));
+      contact.line.style.opacity = c; contact.line.style.transform = `translateY(${(1 - c) * 30}px)`;
+      contact.cards.forEach((el, i) => { const q = eOut(range(ls, 1.25 + i * .1, 1.7 + i * .1)); el.style.opacity = q; el.style.transform = `translateY(${(1 - q) * 60}px)`; });
+    }
+  }
+
+  /* fan spreads as it scrolls into view */
+  if (!mobile) {
+    const fr = fan.getBoundingClientRect(), k = eOut(range(H - fr.top, 0, H * .85)), sc = Math.min(1, (fan.clientWidth - 260) / 800);
+    $$('.card', fan).forEach(c => c.style.transform = `translate(${c.dataset.x * k * sc}px, ${c.dataset.y * k}px) rotate(${c.dataset.r * k}deg)`);
+  }
+
+  /* nav colour + visibility */
+  const onPaper = papers.some(p => { const r = p.getBoundingClientRect(); return r.top < 40 && r.bottom > 40; });
+  const onPaperLow = papers.some(p => { const r = p.getBoundingClientRect(); return r.top < H - 60 && r.bottom > H - 60; });
+  topbar.classList.toggle('light', onPaper);
+  sidenav.classList.toggle('light', onPaperLow);
+  sidenav.classList.toggle('show', s > 1.25);
+  let cur = 'proof';
+  [['proof', $('#proof')], ['work', $('#work')], ['story', $('#story')], ['process', $('#process')], ['growth', $('#growth')], ['contact', $('#contact')]]
+    .forEach(([id, el]) => { const r = el.getBoundingClientRect(); const top = el.classList.contains('chapter') ? r.top + H * .6 : r.top; if (top < H * .5) cur = id; });
+  $$('a', sidenav).forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+
+  drawPortal(t / 1000);
+}
+
+function loop(t) { lenis && lenis.raf(t); update(t); requestAnimationFrame(loop); }
+function fitMega() {
+  $$('.mega, .cmega').forEach(m => {
+    m.style.fontSize = '';
+    const avail = W - m.getBoundingClientRect().left - W * .04, w = m.scrollWidth;
+    if (w > avail) m.style.fontSize = (parseFloat(getComputedStyle(m).fontSize) * avail / w) + 'px';
+  });
+}
+addEventListener('resize', () => { W = innerWidth; H = innerHeight; buildSpace(); fitMega(); });
+document.fonts && document.fonts.ready.then(fitMega);
+
+/* ---------- boot: loader then unlock scroll ---------- */
+addEventListener('DOMContentLoaded', () => {});
+window.addEventListener('load', () => {});
+history.scrollRestoration = 'manual'; scrollTo(0, 0);
+buildSpace();
+function boot() {
+  startLenis();
+  requestAnimationFrame(() => document.body.classList.add('go'));
+  setTimeout(() => { document.body.classList.remove('loading'); lenis && lenis.start(); }, 2300);
+  requestAnimationFrame(loop);
+}
+if (document.readyState === 'complete') boot(); else addEventListener('load', boot);
+</script>
+</body>
+</html>

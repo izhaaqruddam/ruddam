@@ -1,0 +1,7 @@
+# build output (recreate with: python build.py)
+dist/
+# Cloudflare wrangler cache
+.wrangler/
+# local Claude settings
+.claude/settings.local.json
+__pycache__/

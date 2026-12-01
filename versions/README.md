@@ -1,0 +1,27 @@
+# Saved versions
+
+Each folder is a full snapshot of the landing page. Open `versions/vN/index.html`
+(through the local server: http://localhost:5173/versions/vN/) to view it.
+All versions share the images in `/assets`.
+
+To restore a version, copy its `index.html` back to the project root and change
+`"../../assets/` back to `"assets/`.
+
+| Version | Date | What changed |
+|---|---|---|
+| v1 | 2026-12-01 | First draft: starfield intro, figure chapters, simple fade-in animations |
+| v2 | 2026-12-01 | Rebuilt motion to match Shopify Editions: drawn loader, painted hero with drifting figures, portal dissolve into starfield, torn-paper reveals, zoom-out chapter scenes, floating cards, smooth scroll |
+| v3 | 2026-12-01 | New order: Proof, Portfolio, Storytelling, Process (now holds the 3 reels), Growth, Contact. Removed Production and Brand. Contact rebuilt as its own hero with giant title, drawn geometry and big contact cards |
+| v4 | 2026-12-01 | Ruddam branding: real logo in top bar, side menu, loader frame and favicon; removed "Tareekh Edition" naming; footer is now just logo + name + Contact us (opens Instagram) |
+| v5 | 2026-12-01 | First real artwork: painted hero landscape (assets/hero/scene.jpg) and painted cosmos inside the portal (assets/hero/cosmos.jpg). Character anchors saved to assets/anchors |
+| v6 | 2026-12-01 | Layered 3D depth with all generated art: painted plates zoom out from a focal point, cut-out figures slide in, props drift and spin (gears spin, lantern swings), mouse parallax, hero figures and props over the painted landscape, 50K Salahuddin at his laptop, paper texture on cream sections. Al-Jazari figure still pending (appears automatically at assets/process/figure.png) |
+| v7 | 2026-12-01 | Added spinning astrolabe rings (armillary sphere) above the 50K title |
+| v8 | 2026-12-01 | Al-Jazari filming the elephant clock added to Process. All planned artwork now in place |
+| v9 | 2026-12-01 | Only one logo visible at a time: top-bar logo fades out when the side menu (with its own logo) appears |
+| v10 | 2026-12-01 | New Process workshop background (elephant clock on the left); zoom now starts on the elephant. Note: v1–v9 now also show this new background since images are shared; the old one is kept at assets/originals/process-bg-old.webp |
+| v11 | 2026-12-01 | Contact fixes: "history." no longer clipped, Salahuddin stays planted on the bottom edge, footer is just the Contact us button |
+| v12 | 2026-12-01 | Legibility: soft shadows on big titles and serif lines, plus a darker glow behind the bottom-left text area of each scene |
+| v13 | 2026-12-01 | Launch optimisation: WebP images in desktop/phone sizes (17 MB -> 2.1 MB), per-section lazy loading, self-hosted fonts + smooth scroll, lite mode for slow/old devices (?lite to preview), portal canvas pauses off-screen, share preview + favicons, build.py + dist/ upload folder |
+| v14 | 2026-12-01 | WhatsApp booking link + email card; reel cards in Process with Instagram covers, views (2.8M / 1.2M / 239K), likes & comments, captions, linked to the reels; lite mode now only for 2G / Data Saver / 1 GB phones / reduce-motion; loader now covers hero props |
+| v15 | 2026-12-01 | Smoother on low-end phones: shadows no longer redrawn every frame, Chapter One burn-in uses a fading glow copy instead of a live blur, paper grain is a 14 KB image tile, no frosted-glass blur on phones, off-screen scenes release GPU memory. Scroll now "lands" on each scene (slows near it, glides in when you stop close). build.py fingerprints file names so images can be cached forever |
+| v16 | 2026-12-01 | Stronger scroll landing: leaving a scene takes about 4x the scroll (was 2.3x), and stopping within 0.6 of a screen glides into it (was 0.4) |
