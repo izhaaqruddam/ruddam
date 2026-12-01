@@ -4,8 +4,8 @@ Ruddam website build script.
   python build.py          -> optimise images into img/ and assemble dist/ (upload dist/ to your host)
 
 What it does
-  1. Converts every artwork in assets/ to WebP in two sizes:
-       -l.webp  desktop (large)      -s.webp  phones / slow connections (small)
+  1. Converts every artwork in assets/ to WebP in three sizes:
+       -x.webp  big / sharp screens (full quality)   -l.webp  normal desktop   -s.webp  phones / slow connections
   2. Makes the favicon, the share-preview image (img/og.jpg), the paper texture and paper grain.
   3. Copies index.html, img/, fonts/, js/ (and assets/reels if present) into dist/.
 
@@ -20,12 +20,16 @@ ROOT = Path(__file__).parent
 SRC, OUT, DIST = ROOT / 'assets', ROOT / 'img', ROOT / 'dist'
 SKIP = {'originals', 'anchors', 'reels'}
 
-# kind -> (large max size, small max size, quality); size is the longest side for props,
-# width for backgrounds, height for figures
+# kind -> {tier: (max size, how it's measured, WebP quality)}; size is the longest side for props,
+# width for backgrounds, height for figures. Never upscaled: a tier is at most the source's own size.
+#   x  big / high-resolution screens on fast connections: full source resolution, near-lossless
+#   l  normal laptops and desktops
+#   s  phones and lite mode (kept light on purpose)
+# To make x sharper still, replace the files in assets/ with upscaled versions (e.g. 2x/4K); nothing else changes.
 RULES = {
-    'bg':   ((1920, 'w'), (1000, 'w'), 74),
-    'fig':  ((1150, 'h'), (640, 'h'), 80),
-    'prop': ((700, 'max'), (380, 'max'), 80),
+    'bg':   {'x': (3840, 'w', 90), 'l': (1920, 'w', 84), 's': (1000, 'w', 74)},
+    'fig':  {'x': (2160, 'h', 92), 'l': (1150, 'h', 86), 's': (640, 'h', 80)},
+    'prop': {'x': (1400, 'max', 92), 'l': (900, 'max', 86), 's': (380, 'max', 80)},
 }
 
 def kind_of(p: Path):
@@ -65,20 +69,20 @@ def main():
         im = Image.open(p)
         im = im.convert('RGBA' if im.mode in ('RGBA', 'LA', 'P') else 'RGB')
         rel = p.relative_to(SRC).with_suffix('')
-        (lsz, lmode), (ssz, smode), q = RULES[k]
         total_in += p.stat().st_size
-        a = save_webp(fit(im, lsz, lmode), OUT / f'{rel}-l.webp', q)
-        b = save_webp(fit(im, ssz, smode), OUT / f'{rel}-s.webp', q)
-        total_out += a
-        print(f'{str(rel):28s} {p.stat().st_size/1024:7.0f} KB  ->  L {a/1024:5.0f} KB   S {b/1024:5.0f} KB')
+        kb = {t: save_webp(fit(im, sz, mode), OUT / f'{rel}-{t}.webp', q) / 1024 for t, (sz, mode, q) in RULES[k].items()}
+        total_out += kb['l'] * 1024
+        print(f'{str(rel):28s} {im.size[0]:4d}x{im.size[1]:<4d} {p.stat().st_size/1024:6.0f} KB  ->  '
+              f'X {kb["x"]:4.0f} KB   L {kb["l"]:4.0f} KB   S {kb["s"]:3.0f} KB')
 
     # reel covers (already small, 9:16)
     for c in sorted((SRC / 'reels').glob('cover-*.jpg')):
         save_webp(Image.open(c).convert('RGB'), OUT / 'reels' / f'{c.stem}.webp', 82)
 
     # paper texture (one size, tiles)
-    tex = Image.open(SRC / 'textures' / 'paper.jpg').convert('RGB').resize((1024, 1024), Image.LANCZOS)
-    save_webp(tex, OUT / 'textures' / 'paper.webp', 70)
+    # shown as 1100px tiles, so keep it bigger than that (sharp on high-resolution laptops too)
+    tex = Image.open(SRC / 'textures' / 'paper.jpg').convert('RGB').resize((1650, 1650), Image.LANCZOS)
+    save_webp(tex, OUT / 'textures' / 'paper.webp', 78)
     # paper grain: a 220px tile of faint brown speckles, layered over the paper in CSS.
     # Replaces a live SVG noise filter + multiply blend that phones had to redraw while scrolling.
     from PIL import ImageFilter
@@ -93,6 +97,8 @@ def main():
     red = Image.open(SRC / 'brand' / 'logo-red.png').convert('RGB')
     for s in (32, 180, 512):
         red.resize((s, s), Image.LANCZOS).save(OUT / 'brand' / f'icon-{s}.png', optimize=True)
+    # /favicon.ico: browsers ask for it on their own; without it they keep an old cached one (e.g. the registrar's)
+    red.resize((256, 256), Image.LANCZOS).save(OUT / 'brand' / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
     # share preview 1200x630: hero landscape + logo
     sc = Image.open(SRC / 'hero' / 'scene.jpg').convert('RGB')
     w, h = sc.size
@@ -114,7 +120,7 @@ def main():
     # The name changes whenever the file's content changes, so the host can tell browsers to cache
     # img/, fonts/ and js/ forever without anyone ever seeing an old picture after a rebuild.
     # The share image and favicons keep fixed names at the top level (other sites link to them).
-    FIXED = {'img/og.jpg': 'og.jpg', 'img/brand/icon-32.png': 'icon-32.png',
+    FIXED = {'img/og.jpg': 'og.jpg', 'img/brand/favicon.ico': 'favicon.ico', 'img/brand/icon-32.png': 'icon-32.png',
              'img/brand/icon-180.png': 'icon-180.png', 'img/brand/icon-512.png': 'icon-512.png'}
     renamed = {}
     for d in ('img', 'fonts', 'js'):
@@ -132,11 +138,17 @@ def main():
     # point the page at the new names: fixed links in the HTML/CSS ...
     for old, new in FIXED.items():
         html = html.replace(old, new)   # also catches full links like https://yourdomain.com/img/og.jpg
+    # icon links get ?v=<fingerprint> so browsers drop a stale cached tab icon whenever the logo changes
+    for old, new in FIXED.items():
+        if 'icon' in new:
+            v = hashlib.sha1((ROOT / old).read_bytes()).hexdigest()[:8]
+            html = html.replace(f'href="{new}"', f'href="/{new}?v={v}"')
     for old, new in renamed.items():
         html = re.sub(r'(?<=["\'(])' + re.escape(old) + r'(?=["\')])', new, html)
     # ... and the images the page's script picks at run time (desktop or phone size)
     lookup = {k: v for k, v in renamed.items() if k.startswith('img/')}
-    html = html.replace('</head>', f'<script>window.__ASSETS={json.dumps(lookup, separators=(",", ":"))}</script>\n</head>', 1)
+    # (placed first in <head> so the early size-picking script can already use it)
+    html = html.replace('<head>', f'<head>\n<script>window.__ASSETS={json.dumps(lookup, separators=(",", ":"))}</script>', 1)
     (DIST / 'index.html').write_text(html, encoding='utf-8')
 
     if (SRC / 'reels').exists() and any((SRC / 'reels').iterdir()):

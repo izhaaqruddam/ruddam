@@ -11,9 +11,10 @@ ruddam.com is registered at Porkbun, with nameservers pointed at Cloudflare (aud
    python build.py
    ```
    This re-optimises the images and rebuilds the `dist/` folder.
+3. Image sharpness is capped by the files in `assets/` (backgrounds are 2000px wide today). For crisper scenes on big screens, upscale them (e.g. Freepik / Magnific to 4K, cut-outs 2x) and drop them in with the same names. The build makes the full-quality size from whatever resolution you give it.
 
 ## Upload
-Upload **only the `dist/` folder**. It holds everything the site needs, about 4 MB.
+Upload **only the `dist/` folder**. It holds everything the site needs, about 9 MB in three image sizes; each visitor downloads only the size that fits their screen.
 
 - **Netlify:** app.netlify.com → Add new site → Deploy manually → drag the `dist` folder in.
 - **Cloudflare Pages:** Workers & Pages → Create → Pages → Upload assets → choose `dist`.

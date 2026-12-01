@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ruddam | Islamic history content that grows brands</title>
 <meta name="theme-color" content="#050508">
+<link rel="icon" href="img/brand/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="img/brand/icon-32.png">
 <link rel="apple-touch-icon" href="img/brand/icon-180.png">
 <!-- Share preview (WhatsApp / Instagram / LinkedIn). After you go live, change og:image and og:url to full https:// links on your domain -->
@@ -18,8 +19,20 @@
 <meta name="description" content="Ruddam builds Islamic history content for companies using AI. We grew @tareekh.anime to 50,000 followers in one month.">
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/hero/scene-l.webp" media="(min-width:701px)">
-<link rel="preload" as="image" href="img/hero/scene-s.webp" media="(max-width:700px)">
+<script>
+/* Picks the image size for this screen before anything loads, and starts the hero painting early:
+   s = phones / lite mode, l = normal screens, x = big or high-resolution screens on a fast connection (full-quality art). */
+(function () {
+  var c = navigator.connection || {}, et = c.effectiveType || '';
+  var lite = matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData === true || /^(slow-2g|2g)$/.test(et) || (navigator.deviceMemory || 8) <= 1 || /[?&]lite\b/.test(location.search);
+  var small = lite || Math.min(screen.width, innerWidth) <= 700;
+  // full-HD and up (the scenes zoom in about 2x, so every laptop/desktop screen benefits)
+  var big = !small && et !== '3g' && Math.max(screen.width, innerWidth) * (devicePixelRatio || 1) >= 1800;
+  window.__TIER = small ? 's' : big ? 'x' : 'l';
+  var f = 'img/hero/scene-' + window.__TIER + '.webp', l = document.createElement('link');
+  l.rel = 'preload'; l.as = 'image'; l.href = (window.__ASSETS || {})[f] || f; document.head.appendChild(l);
+})();
+</script>
 <style>
 @font-face{font-family:Inter;src:url(fonts/inter-latin.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
@@ -709,7 +722,8 @@ if (LITE) document.documentElement.classList.add('lite');
 // In the uploaded build (dist/), build.py renames files with a fingerprint (scene-l.3f9a1c2e.webp) and fills
 // window.__ASSETS with the new names, so browsers can cache images forever and still get new ones after a rebuild.
 const ASSETS = window.__ASSETS || {};
-const web = p => { const m = /^(.*?)assets\/(.+)\.(png|jpe?g)$/.exec(p || ''); if (!m || /reels\//.test(p)) return p; const f = `img/${m[2]}-${SMALL ? 's' : 'l'}.webp`; return m[1] + (ASSETS[f] || f); };
+const TIER = SMALL ? 's' : (window.__TIER || 'l');   // chosen in <head>: s / l / x (x = full-quality art for big or sharp screens)
+const web = p => { const m = /^(.*?)assets\/(.+)\.(png|jpe?g)$/.exec(p || ''); if (!m || /reels\//.test(p)) return p; const f = `img/${m[2]}-${TIER}.webp`; return m[1] + (ASSETS[f] || f); };
 // load a section's artwork only when it's about 1.5 screens away
 const lazyIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { lazyIO.unobserve(e.target); e.target._load(); } }), { rootMargin: '150% 0px' });
 function whenNear(el, fn) { el._load = fn; lazyIO.observe(el); }
@@ -855,7 +869,7 @@ $$('[data-split]').forEach(el => {
 
 /* ---------- portal: starfield + dissolving ring ---------- */
 const cv = $('#portal'), ctx = cv.getContext('2d');
-let DPR = Math.min(devicePixelRatio || 1, SMALL ? 1 : 1.5), space, flares = [], edge = [], dust = [];
+let DPR = Math.min(devicePixelRatio || 1, SMALL ? 1 : TIER === 'x' ? 2 : 1.5), space, flares = [], edge = [], dust = [];
 const cosmosImg = new Image();
 cosmosImg.onload = () => buildSpace();
 afterStart(() => { cosmosImg.src = web('assets/hero/cosmos.jpg'); });
@@ -920,19 +934,19 @@ function drawPortal(t) {
 let lenis = null;
 function startLenis() {
   if (window.Lenis && !LITE) {
-    lenis = new Lenis({ lerp: .085, wheelMultiplier: .9, virtualScroll: onWheelish });
+    lenis = new Lenis({ lerp: .1, wheelMultiplier: 1, virtualScroll: onWheelish });
     lenis.stop();
   }
 }
 
-/* ---------- landing points: each scene "lands", holds a little, then lets go ---------- */
+/* ---------- landing points: soft, never fights the visitor ---------- */
+// Scrolling always moves the page by exactly what the wheel / trackpad / finger asks for,
+// at a constant rate. Only once the page has fully come to rest just short of (or just past)
+// a scene does it ease the last little bit into place. Touch scrolling is left fully native.
 // Landing points: the opening painting, chapter one, the top of each paper section,
 // each scene once its title and line are in, and the contact screen.
-// Near a landing point the wheel moves less (it takes more effort to leave), and when the
-// visitor stops close to one the page glides the rest of the way so the props visibly settle.
-// Off in lite mode / reduce-motion, where everything scrolls plainly.
-const HOLD = .45, CATCH = .6, GRIP = .2;   // screen heights: resistance zone, how close counts as "stopped near"; wheel strength right at a landing (1 = none)
-let LANDS = [], gliding = false, settleT = 0, touching = false, lastInput = 'wheel';
+const CATCH = .22;   // screen heights: how close counts as "stopped at a scene"
+let LANDS = [], gliding = false, settleT = 0;
 function measureLands() {
   const top = el => el.getBoundingClientRect().top + scrollY;
   LANDS = [0, 4.75 * H, ...$$('.paper-block').map(top),
@@ -946,24 +960,19 @@ function glide(y, dur) {
   else { scrollTo({ top: y, behavior: 'smooth' }); setTimeout(done, (dur || 1.05) * 1000 + 200); }
 }
 function settle() {
-  if (LITE || gliding || touching || document.body.classList.contains('loading')) return;
-  measureLands();
-  const y = lenis ? lenis.targetScroll : scrollY, l = nearest(y), d = Math.abs(y - l);
-  if (d > 2 && d < CATCH * H) glide(l);
+  if (LITE || !lenis || gliding || document.body.classList.contains('loading')) return;
+  // still coasting? wait until the page has truly stopped before deciding anything
+  if (Math.abs(lenis.targetScroll - lenis.animatedScroll) > 1) { settleT = setTimeout(settle, 120); return; }
+  const y = lenis.animatedScroll, l = nearest(y), d = Math.abs(y - l);
+  if (d > 2 && d < CATCH * H) glide(l, .5 + .9 * d / (CATCH * H));   // short hop = short glide
 }
-function onWheelish(e) {   // Lenis hands us every wheel step before it scrolls
+function onWheelish(e) {   // Lenis hands us every wheel step; we only note it, never change it
   if (!e.event.type.includes('wheel')) return;
-  lastInput = 'wheel'; gliding = false;
+  gliding = false;
   if (!LANDS.length) measureLands();
-  const d = Math.abs(lenis.targetScroll - nearest(lenis.targetScroll)) / H;
-  if (d < HOLD) e.deltaY *= GRIP + (1 - GRIP) * d / HOLD;   // heavier near a landing point
-  clearTimeout(settleT); settleT = setTimeout(settle, 170);
+  clearTimeout(settleT); settleT = setTimeout(settle, 350);
 }
 if (!LITE) {
-  addEventListener('touchstart', () => { touching = true; lastInput = 'touch'; if (gliding) { gliding = false; lenis && lenis.scrollTo(scrollY, { immediate: true }); } }, { passive: true });
-  addEventListener('touchend', () => { touching = false; clearTimeout(settleT); settleT = setTimeout(settle, 220); }, { passive: true });
-  // after a finger flick the page keeps coasting; wait for it to stop before settling
-  addEventListener('scroll', () => { if (lastInput === 'touch' && !touching && !gliding) { clearTimeout(settleT); settleT = setTimeout(settle, 160); } }, { passive: true });
   addEventListener('load', measureLands);
   document.fonts && document.fonts.ready.then(measureLands);
 }
@@ -1004,8 +1013,14 @@ function figMotion(f, ls, from, grounded) {
 const armEl = $('#armillary'), heroPropsEl = $('#heroProps'), fanCards = $$('.card', fan), navLinks = $$('a', sidenav);
 const NAVT = [['proof', $('#proof')], ['work', $('#work')], ['story', $('#story')], ['process', $('#process')], ['growth', $('#growth')], ['contact', $('#contact')]];
 let portalIdle = false, heroLive;
+let floatsMobile;
 function update(t) {
   const y = scrollY, s = y / H, mobile = W < 900;
+  // read every position first, then write styles: reading after writing forces the
+  // browser to re-lay-out the page mid-frame, several times per frame, which stutters
+  const chR = chapters.map(c => c.el.getBoundingClientRect()), conR = contact.el.getBoundingClientRect(),
+        fanR = mobile ? null : fan.getBoundingClientRect(), papR = papers.map(p => p.getBoundingClientRect()),
+        navR = NAVT.map(([, el]) => el.getBoundingClientRect());
   mx += (tmx - mx) * .06; my += (tmy - my) * .06;
 
   /* HERO timeline (s = viewport-heights scrolled) */
@@ -1050,8 +1065,10 @@ function update(t) {
   }
 
   /* chapters: scene zooms out from a detail, title rises, cards drift */
-  chapters.forEach(c => {
-    const r = c.el.getBoundingClientRect(), near = !(r.bottom < -H || r.top > H);
+  const floatsX = floatsMobile !== mobile; floatsMobile = mobile;
+  chapters.forEach((c, ci) => {
+    if (floatsX) c.floats.forEach(f => f.style.left = (mobile ? Math.min(+f.dataset.x, 50) : +f.dataset.x) + 'vw');
+    const r = chR[ci], near = !(r.bottom < -H || r.top > H);
     if (c.live !== near) { c.live = near; c.el.classList.toggle('live', near); }
     if (!near) return;
     const ls = -r.top / H;   // 0 when pinned (hidden under paper), ~1 when fully revealed
@@ -1066,14 +1083,13 @@ function update(t) {
     if (c.cta) { c.cta.style.opacity = l; c.cta.style.transform = `translateY(${(1 - l) * 30}px)`; }
     c.floats.forEach(f => {
       const sp = +f.dataset.s, yy = (+f.dataset.y + 70) - ls * 55 * sp;
-      f.style.left = (mobile ? Math.min(+f.dataset.x, 50) : +f.dataset.x) + 'vw';
       f.style.transform = `translate3d(0, ${yy}vh, 0) rotate(${+f.dataset.r * (1 - ls * .4)}deg)`;
     });
   });
 
   /* contact hero */
   {
-    const r = contact.el.getBoundingClientRect(), near = !(r.bottom < -H || r.top > H);
+    const r = conR, near = !(r.bottom < -H || r.top > H);
     if (contact.live !== near) { contact.live = near; contact.el.classList.toggle('live', near); }
     if (r.top < H && r.bottom > 0) {
       const ls = -r.top / H;
@@ -1093,20 +1109,20 @@ function update(t) {
 
   /* fan spreads as it scrolls into view */
   if (!mobile) {
-    const fr = fan.getBoundingClientRect(), k = eOut(range(H - fr.top, 0, H * .85)), sc = Math.min(1, (fan.clientWidth - 260) / 800);
+    const fr = fanR, k = eOut(range(H - fr.top, 0, H * .85)), sc = Math.min(1, (fan.clientWidth - 260) / 800);
     fanCards.forEach(c => c.style.transform = `translate(${c.dataset.x * k * sc}px, ${c.dataset.y * k}px) rotate(${c.dataset.r * k}deg)`);
   }
 
   /* nav colour + visibility */
-  const onPaper = papers.some(p => { const r = p.getBoundingClientRect(); return r.top < 40 && r.bottom > 40; });
-  const onPaperLow = papers.some(p => { const r = p.getBoundingClientRect(); return r.top < H - 60 && r.bottom > H - 60; });
+  const onPaper = papR.some(r => r.top < 40 && r.bottom > 40);
+  const onPaperLow = papR.some(r => r.top < H - 60 && r.bottom > H - 60);
   topbar.classList.toggle('light', onPaper);
   sidenav.classList.toggle('light', onPaperLow);
   sidenav.classList.toggle('show', s > 1.25);
   document.body.classList.toggle('nav-on', s > 1.25);   // side menu shows the logo, so hide the top one
   let cur = 'proof';
   NAVT
-    .forEach(([id, el]) => { const r = el.getBoundingClientRect(); const top = el.classList.contains('chapter') ? r.top + H * .6 : r.top; if (top < H * .5) cur = id; });
+    .forEach(([id, el], i) => { const r = navR[i]; const top = el.classList.contains('chapter') ? r.top + H * .6 : r.top; if (top < H * .5) cur = id; });
   navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
 
   // the canvas only works while the hero/50K stage is on screen
