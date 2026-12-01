@@ -19,6 +19,7 @@
 <meta name="description" content="Ruddam builds Islamic history content for companies using AI. We grew @tareekh.anime to 50,000 followers in one month.">
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/pinyon-caps.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 /* Picks the image size for this screen before anything loads, and starts the hero painting early:
    s = phones / lite mode, l = normal screens, x = big or high-resolution screens on a fast connection (full-quality art). */
@@ -37,6 +38,7 @@
 @font-face{font-family:Inter;src:url(fonts/inter-latin.woff2) format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Pinyon Script";src:url(fonts/pinyon-caps.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+41-5A}
 @font-face{font-family:Amiri;src:url(fonts/amiri-arabic.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFC}
 /* =====================================================================
    RUDDAM — landing page (Shopify Editions-style motion)
@@ -122,7 +124,8 @@ img,video{display:block}
 /* legibility over busy paintings: tight edge shadow + wide soft glow */
 .mega,.cmega{text-shadow:0 2px 3px rgba(0,0,0,.35),0 10px 30px rgba(0,0,0,.45),0 0 90px rgba(0,0,0,.4)}
 .serifline,.cline,.ckicker{text-shadow:0 1px 2px rgba(0,0,0,.6),0 4px 18px rgba(0,0,0,.55)}
-.swash{font-family:var(--serif);font-style:italic;font-size:2.25em;line-height:0;vertical-align:-.24em;margin-right:-.05em;display:inline-block}
+/* first letter: a calligraphic script capital; its tail is meant to run under the next letter */
+.swash{font-family:"Pinyon Script",var(--serif);font-style:normal;font-weight:400;font-size:2.2em;line-height:0;vertical-align:-.2em;margin-right:.05em;letter-spacing:0;display:inline-block}
 
 /* loader */
 .loader-bg{background:#000;will-change:opacity;z-index:10;pointer-events:none}
@@ -316,8 +319,10 @@ details p{margin-top:10px;color:var(--muted);line-height:1.6;font-size:15px;max-
   .hfig{width:62vw;height:70vh}
   .hfig.left{left:-16vw}.hfig.right{right:-16vw}
   .c1fig{width:100vw;right:-10vw;opacity:.0}
-  .plate-fig{height:56vh;right:-8vw}
-  #contact .plate-fig{opacity:.35}
+  /* figures stay whole and solid on narrow screens (no cropping at the right edge, no ghosting) */
+  .plate-fig{height:min(56vh,120vw);right:3vw}
+  #process .plate-fig{height:min(44vh,70vw);right:2vw}
+  #contact .plate-fig{height:min(46vh,90vw);right:3vw;opacity:1}
   .prop{opacity:.85}
   .mega{left:5vw;bottom:30vh;font-size:22vw}
   .serifline{left:5vw;right:5vw;bottom:8vh}
