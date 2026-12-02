@@ -34,3 +34,4 @@ To restore a version, copy its `index.html` back to the project root and change
 | v23 | 2026-12-02 | Removed the black bottom bar (with the "Contact us" pill) under the Contact section; the page now ends on the Contact scene |
 | v24 | 2026-12-02 | Portfolio cards are now real Instagram profile cards: avatar, handle, page name, follower count (50K / 72K / 109K / 37K) and post count, Instagram logo, and a 3x2 grid of each page's latest reel covers (img/ig/). Counts are typed in by hand, so update them in index.html as pages grow |
 | v25 | 2026-12-02 | "Book a call" / "Book a strategy call" buttons now open the Google Calendar booking page (calendar.app.google/er83Ut8pmMGtLiTD6) instead of WhatsApp; phone number removed from the site |
+| v26 | 2026-12-02 | "Book a call" buttons open a Cal.com booking popup on top of the page (cal.com/ruddam-c0erzq/30min, dark theme, gold accents); set via CONFIG.calLink. Google Calendar link kept as fallback when calLink is empty |

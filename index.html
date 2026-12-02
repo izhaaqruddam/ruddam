@@ -710,7 +710,10 @@ html.lite .armillary img{filter:none}
 <script>
 /* ===================== CONFIG — edit me ===================== */
 const CONFIG = {
-  // Google Calendar booking page for "Book a call" buttons
+  // Cal.com event for "Book a call": username/event, e.g. "ruddam/strategy-call". When set, the buttons open
+  // a booking window on top of the page (in Ruddam colours). Leave "" to use contactUrl below instead.
+  calLink: "ruddam-c0erzq/30min",
+  // fallback booking page (opens in a new tab) when calLink is empty
   contactUrl: "https://calendar.app.google/er83Ut8pmMGtLiTD6",
   email: "ruddam.co@gmail.com",  // shows the "Email us" card in Contact
   // view counts shown on the 3 reel cards in Process (e.g. "2.1M"). Leave "" to hide the badge.
@@ -756,7 +759,21 @@ addEventListener('scroll', () => { if (scrollY > 40) runLater(); }, { passive: t
 setTimeout(runLater, 4000);
 
 /* contact links */
-$$('[data-contact]').forEach(a => { if (CONFIG.contactUrl !== '#contact') { a.href = CONFIG.contactUrl; a.target = '_blank'; } });
+$$('[data-contact]').forEach(a => { a.href = CONFIG.calLink ? 'https://cal.com/' + CONFIG.calLink : CONFIG.contactUrl; a.target = '_blank'; a.rel = 'noopener'; });
+// Cal.com booking window. Cal's small loader only fetches embed.js on first use (after the first scroll, or on click).
+function calReady() {
+  if (window.Cal) return;
+  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+  Cal("init", "ruddam", { origin: "https://cal.com" });
+  Cal.ns.ruddam("ui", { theme: "dark", hideEventTypeDetails: false, layout: "month_view",
+    cssVarsPerTheme: { dark: { "cal-brand": "#c9a45c", "cal-brand-emphasis": "#dcbb78", "cal-brand-text": "#121110", "cal-bg": "#0b0b10", "cal-bg-muted": "#121118", "cal-bg-emphasis": "#1c1a22", "cal-border": "#2a2730", "cal-border-subtle": "#1f1d25", "cal-text": "#eedfc8", "cal-text-emphasis": "#f9f1e2" } } });
+}
+if (CONFIG.calLink) afterStart(calReady);
+$$('[data-contact]').forEach(a => a.addEventListener('click', e => {
+  if (!CONFIG.calLink || e.metaKey || e.ctrlKey || e.shiftKey) return;   // no Cal.com link yet, or opening in a new tab on purpose
+  e.preventDefault(); calReady();
+  Cal.ns.ruddam("modal", { calLink: CONFIG.calLink, config: { layout: "month_view", theme: "dark" } });
+}));
 
 /* ---------- fallbacks (shown until real images are dropped in) ---------- */
 let uid = 0, c1glow = null;
