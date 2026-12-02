@@ -1230,10 +1230,26 @@ addEventListener('DOMContentLoaded', () => {});
 window.addEventListener('load', () => {});
 history.scrollRestoration = 'manual'; scrollTo(0, 0);
 buildSpace();
+/* ---------- intro autoplay: if the visitor hasn't scrolled once the opening has played, carry them into chapter one ---------- */
+// Visitors who don't know to scroll would otherwise sit on the black opening screen. Any wheel, touch, click or key
+// press (before or during the glide) hands control straight back to them.
+const AUTO_WAIT = 1500;   // ms after the opening animation finishes
+let introTouched = false, autoOn = false;
+function stopAuto() { if (!autoOn) return; autoOn = false; gliding = false; if (lenis) lenis.scrollTo(lenis.animatedScroll, { immediate: true }); }
+['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(ev => addEventListener(ev, () => { introTouched = true; stopAuto(); }, { passive: true }));
+function autoIntro() {
+  if (introTouched || scrollY > 10) return;
+  autoOn = gliding = true;
+  const done = () => { autoOn = gliding = false; };
+  // stop on the painted scene with the Ruddam card (logo, line, menu) fully in, just before the card starts moving up (s = .38)
+  if (lenis) lenis.scrollTo(.37 * H, { duration: 2.4, easing: eIO, onComplete: done });
+  else { scrollTo({ top: .37 * H, behavior: 'smooth' }); setTimeout(done, 1500); }
+}
+
 function boot() {
   startLenis();
   requestAnimationFrame(() => document.body.classList.add('go'));
-  setTimeout(() => { document.body.classList.remove('loading'); lenis && lenis.start(); }, LITE ? 900 : 2300);
+  setTimeout(() => { document.body.classList.remove('loading'); lenis && lenis.start(); setTimeout(autoIntro, AUTO_WAIT); }, LITE ? 900 : 2300);
   requestAnimationFrame(loop);
 }
 if (document.readyState !== 'loading') boot(); else addEventListener('DOMContentLoaded', boot);
