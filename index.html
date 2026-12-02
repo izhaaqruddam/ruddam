@@ -76,6 +76,24 @@ img,video{display:block}
 .pill.ghost{background:transparent;color:inherit;border:1px solid currentColor}
 .pill.sm{padding:6px 11px;font-size:11.5px;background:rgba(0,0,0,.06);color:var(--ink);border:1px solid rgba(0,0,0,.12)}
 
+/* ---------- "Book a call" banner: slides in across the top after the opening screen ---------- */
+:root{--bar-h:44px}
+.bookbar{position:fixed;inset:0 0 auto 0;z-index:110;height:var(--bar-h);display:flex;align-items:center;justify-content:center;gap:14px;padding:0 16px;background:var(--gold);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:500;box-shadow:0 6px 24px rgba(0,0,0,.35);transform:translateY(-110%);transition:transform .45s cubic-bezier(.2,.8,.2,1),background .25s}
+.bookbar:hover{background:#d6b36c}
+.bookbar b{font-weight:700}
+.bookbar .dot{width:7px;height:7px;border-radius:50%;background:#1f7a3e;box-shadow:0 0 0 0 rgba(31,122,62,.6);animation:bbpulse 2s infinite}
+@keyframes bbpulse{70%{box-shadow:0 0 0 7px rgba(31,122,62,0)}100%{box-shadow:0 0 0 0 rgba(31,122,62,0)}}
+.bookbar .go{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:12.5px;white-space:nowrap;transition:transform .25s}
+.bookbar:hover .go{transform:translateX(3px)}
+.bookbar .short{display:none}
+body.bar-on .bookbar{transform:none}
+.topbar,.sidenav{transition:top .45s cubic-bezier(.2,.8,.2,1),background .4s,color .4s,opacity .5s}
+body.bar-on .topbar{top:var(--bar-h)}
+body.bar-on .topbar [data-contact]{display:none}   /* the banner is the booking button while it shows */
+body.bar-on .sidenav{top:calc(70px + var(--bar-h))}
+@media (max-width:600px){.bookbar{font-size:12.5px;gap:10px}.bookbar .long{display:none}.bookbar .short{display:inline}}
+@media (prefers-reduced-motion:reduce){.bookbar .dot{animation:none}}
+
 /* ---------- side chapter nav ---------- */
 .sidenav{position:fixed;left:22px;top:70px;bottom:22px;z-index:90;width:var(--nav-w);display:flex;flex-direction:column;justify-content:space-between;color:#fff;opacity:0;pointer-events:none;transition:opacity .5s,color .35s}
 .sidenav.show{opacity:1;pointer-events:auto}
@@ -378,6 +396,14 @@ html.lite .armillary img{filter:none}
 <script src="js/lenis.min.js" defer></script>
 </head>
 <body class="loading">
+
+<!-- ================= BOOK A CALL BANNER (shows after the opening screen) ================= -->
+<a class="bookbar" href="#contact" data-contact aria-label="Book a free 30-minute strategy call">
+  <span class="dot" aria-hidden="true"></span>
+  <span class="long">Now booking brands for 2027 · <b>Free 30-min strategy call</b></span>
+  <span class="short"><b>Free 30-min strategy call</b></span>
+  <span class="go">Book a call →</span>
+</a>
 
 <!-- ================= TOP BAR ================= -->
 <header class="topbar" id="topbar">
@@ -1158,6 +1184,7 @@ function update(t) {
   sidenav.classList.toggle('light', onPaperLow);
   sidenav.classList.toggle('show', s > 1.25);
   document.body.classList.toggle('nav-on', s > 1.25);   // side menu shows the logo, so hide the top one
+  document.body.classList.toggle('bar-on', s > .9 && conR.top > H * .5);   // Book a call banner: after the opening screen, until the Contact cards take over
   let cur = 'proof';
   NAVT
     .forEach(([id, el], i) => { const r = navR[i]; const top = el.classList.contains('chapter') ? r.top + H * .6 : r.top; if (top < H * .5) cur = id; });
