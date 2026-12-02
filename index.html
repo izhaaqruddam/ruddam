@@ -63,6 +63,11 @@ img,video{display:block}
 /* ---------- top bar ---------- */
 .topbar{position:fixed;inset:0 0 auto 0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 22px;color:#fff;transition:background .4s,color .4s}
 .topbar.light{color:var(--ink)}
+/* once the page scrolls, the top bar becomes a solid strip so the logo never sits on top of the text */
+.topbar.solid{background:rgba(5,5,8,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.topbar.solid.light{background:rgba(238,223,200,.94);box-shadow:0 1px 0 rgba(18,17,16,.1)}
+html.lite .topbar.solid{-webkit-backdrop-filter:none;backdrop-filter:none;background:#050508}
+html.lite .topbar.solid.light{background:var(--paper)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:13px;font-weight:700;line-height:1.05;transition:opacity .4s}
 @media (min-width:901px){body.nav-on .topbar .brand{opacity:0;pointer-events:none}}
 .brand .logo{height:34px;width:auto}
@@ -77,21 +82,33 @@ img,video{display:block}
 .pill.sm{padding:6px 11px;font-size:11.5px;background:rgba(0,0,0,.06);color:var(--ink);border:1px solid rgba(0,0,0,.12)}
 
 /* ---------- "Book a call" banner: slides in across the top after the opening screen ---------- */
-:root{--bar-h:44px}
-.bookbar{position:fixed;inset:0 0 auto 0;z-index:110;height:var(--bar-h);display:flex;align-items:center;justify-content:center;gap:14px;padding:0 16px;background:var(--gold);color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:500;box-shadow:0 6px 24px rgba(0,0,0,.35);transform:translateY(-110%);transition:transform .45s cubic-bezier(.2,.8,.2,1),background .25s}
-.bookbar:hover{background:#d6b36c}
+/* While it shows it IS the top bar: logo on the left, offer in the middle, buttons on the right (the dark top bar slides away) */
+:root{--bar-h:56px}
+.bookbar{position:fixed;inset:0 0 auto 0;z-index:110;height:var(--bar-h);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:0 22px;background:var(--gold);color:var(--ink);font-size:13.5px;font-weight:500;box-shadow:0 6px 24px rgba(0,0,0,.35);transform:translateY(-110%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.bookbar a{color:inherit;text-decoration:none}
 .bookbar b{font-weight:700}
+.bb-brand{justify-self:start;display:flex;align-items:center;gap:9px;font-size:17px;font-weight:700;letter-spacing:-.02em;transition:opacity .3s}
+.bb-brand img{height:34px;width:auto}
+.bb-msg{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.bb-act{justify-self:end;display:flex;align-items:center;gap:10px}
+.bb-act .ghost{padding:6px 14px;border-radius:999px;border:1px solid rgba(18,17,16,.35);font-weight:600;font-size:12.5px;white-space:nowrap}
+.bb-act .ghost:hover{background:rgba(18,17,16,.08)}
+@media (min-width:901px){body.nav-on .bb-brand{opacity:0;pointer-events:none}}   /* the side menu already shows the logo on desktop */
 .bookbar .dot{width:7px;height:7px;border-radius:50%;background:#1f7a3e;box-shadow:0 0 0 0 rgba(31,122,62,.6);animation:bbpulse 2s infinite}
 @keyframes bbpulse{70%{box-shadow:0 0 0 7px rgba(31,122,62,0)}100%{box-shadow:0 0 0 0 rgba(31,122,62,0)}}
 .bookbar .go{display:inline-flex;align-items:center;padding:6px 14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:12.5px;white-space:nowrap;transition:transform .25s}
-.bookbar:hover .go{transform:translateX(3px)}
+.bookbar .go:hover{transform:translateX(3px)}
 .bookbar .short{display:none}
 body.bar-on .bookbar{transform:none}
-.topbar,.sidenav{transition:top .45s cubic-bezier(.2,.8,.2,1),background .4s,color .4s,opacity .5s}
-body.bar-on .topbar{top:var(--bar-h)}
-body.bar-on .topbar [data-contact]{display:none}   /* the banner is the booking button while it shows */
-body.bar-on .sidenav{top:calc(70px + var(--bar-h))}
-@media (max-width:600px){.bookbar{font-size:12.5px;gap:10px}.bookbar .long{display:none}.bookbar .short{display:inline}}
+.topbar,.sidenav{transition:top .45s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.2,.8,.2,1),background .4s,color .4s,opacity .5s}
+body.bar-on .topbar{transform:translateY(-100%);opacity:0;pointer-events:none}
+@media (max-width:900px){.bb-act .ghost{display:none}}
+@media (max-width:600px){
+  .bookbar{grid-template-columns:auto 1fr auto;gap:10px;padding:0 14px;font-size:12.5px}
+  .bb-brand span{display:none}
+  .bb-msg{justify-self:center}.bookbar .long{display:none}.bookbar .short{display:inline}
+}
+@media (max-width:360px){.bb-msg{display:none}}
 @media (prefers-reduced-motion:reduce){.bookbar .dot{animation:none}}
 
 /* ---------- side chapter nav ---------- */
@@ -398,12 +415,18 @@ html.lite .armillary img{filter:none}
 <body class="loading">
 
 <!-- ================= BOOK A CALL BANNER (shows after the opening screen) ================= -->
-<a class="bookbar" href="#contact" data-contact aria-label="Book a free 30-minute strategy call">
-  <span class="dot" aria-hidden="true"></span>
-  <span class="long">Now booking brands for 2027 · <b>Free 30-min strategy call</b></span>
-  <span class="short"><b>Free 30-min strategy call</b></span>
-  <span class="go">Book a call →</span>
-</a>
+<div class="bookbar">
+  <a class="bb-brand" href="#hero" data-jump><img src="img/brand/logo.webp" alt="Ruddam logo"><span>Ruddam</span></a>
+  <a class="bb-msg" href="#contact" data-contact aria-label="Book a free 30-minute strategy call">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="long">Now booking brands for 2027 · <b>Free 30-min strategy call</b></span>
+    <span class="short"><b>Free 30-min call</b></span>
+  </a>
+  <div class="bb-act">
+    <a class="ghost" href="https://www.instagram.com/tareekh.anime/" target="_blank" rel="noopener">See our work</a>
+    <a class="go" href="#contact" data-contact>Book a call →</a>
+  </div>
+</div>
 
 <!-- ================= TOP BAR ================= -->
 <header class="topbar" id="topbar">
@@ -549,27 +572,22 @@ html.lite .armillary img{filter:none}
     </div>
 
     <div class="feature" id="work" style="margin-bottom:6vh">
-      <h3 class="swash-h" data-split><span class="swash">A</span> playbook, run four times</h3>
+      <h3 class="swash-h" data-split><span class="swash">A</span> playbook, run three times</h3>
       <div class="label fade">2026 portfolio</div>
       <p class="lead fade">Not a lucky hit. Every page below was built with the same research → script → AI production → distribution system.</p>
       <!-- Instagram profile cards. Follower / post counts are typed in by hand (last checked 2026-12-02); covers are in img/ig/ -->
       <div class="fan" id="fan">
-        <a class="card ig" data-x="-410" data-y="40" data-r="-14" href="https://www.instagram.com/tareekh.anime/" target="_blank" rel="noopener" aria-label="@tareekh.anime on Instagram, 50K followers">
+        <a class="card ig" data-x="-300" data-y="30" data-r="-10" href="https://www.instagram.com/tareekh.anime/" target="_blank" rel="noopener" aria-label="@tareekh.anime on Instagram, 50K followers">
           <svg class="iglogo" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg-tareekh" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".3" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="url(#igg-tareekh)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="url(#igg-tareekh)" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="url(#igg-tareekh)"/></svg>
           <div class="ighead"><img class="igav" src="img/ig/tareekh-avatar.webp" alt="" loading="lazy" decoding="async"><div><b>tareekh.anime</b><small>Tareekh Anime</small><strong>50K followers</strong><small>48 posts</small></div></div>
           <em class="igbadge">Our flagship · 50K in 30 days</em><div class="iggrid"><span><img src="img/ig/tareekh-1.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#111"/></svg></span><span><img src="img/ig/tareekh-2.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#111"/></svg></span><span><img src="img/ig/tareekh-3.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#111"/></svg></span><span><img src="img/ig/tareekh-4.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#111"/></svg></span><span><img src="img/ig/tareekh-5.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#111"/></svg></span><span><img src="img/ig/tareekh-6.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#111"/></svg></span></div>
         </a>
-        <a class="card ig" data-x="-140" data-y="0" data-r="-5" href="https://www.instagram.com/cryptic.past/" target="_blank" rel="noopener" aria-label="@cryptic.past on Instagram, 72K followers">
-          <svg class="iglogo" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg-cryptic" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".3" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="url(#igg-cryptic)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="url(#igg-cryptic)" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="url(#igg-cryptic)"/></svg>
-          <div class="ighead"><img class="igav" src="img/ig/cryptic-avatar.webp" alt="" loading="lazy" decoding="async"><div><b>cryptic.past</b><small>Hidden History</small><strong>72K followers</strong><small>23 posts</small></div></div>
-          <div class="iggrid"><span><img src="img/ig/cryptic-1.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#111"/></svg></span><span><img src="img/ig/cryptic-2.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#111"/></svg></span><span><img src="img/ig/cryptic-3.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#111"/></svg></span><span><img src="img/ig/cryptic-4.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#111"/></svg></span><span><img src="img/ig/cryptic-5.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#111"/></svg></span><span><img src="img/ig/cryptic-6.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#111"/></svg></span></div>
-        </a>
-        <a class="card ig" data-x="140" data-y="0" data-r="5" href="https://www.instagram.com/suddenly.horror/" target="_blank" rel="noopener" aria-label="@suddenly.horror on Instagram, 109K followers">
+        <a class="card ig" data-x="0" data-y="0" data-r="0" href="https://www.instagram.com/suddenly.horror/" target="_blank" rel="noopener" aria-label="@suddenly.horror on Instagram, 109K followers">
           <svg class="iglogo" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg-horror" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".3" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="url(#igg-horror)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="url(#igg-horror)" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="url(#igg-horror)"/></svg>
           <div class="ighead"><img class="igav" src="img/ig/horror-avatar.webp" alt="" loading="lazy" decoding="async"><div><b>suddenly.horror</b><small>Citizen of Hell</small><strong>109K followers</strong><small>27 posts</small></div></div>
           <div class="iggrid"><span><img src="img/ig/horror-1.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#111"/></svg></span><span><img src="img/ig/horror-2.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#111"/></svg></span><span><img src="img/ig/horror-3.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#111"/></svg></span><span><img src="img/ig/horror-4.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#111"/></svg></span><span><img src="img/ig/horror-5.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#111"/></svg></span><span><img src="img/ig/horror-6.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#111"/></svg></span></div>
         </a>
-        <a class="card ig" data-x="410" data-y="40" data-r="14" href="https://www.instagram.com/creepypasta.irl/" target="_blank" rel="noopener" aria-label="@creepypasta.irl on Instagram, 37K followers">
+        <a class="card ig" data-x="300" data-y="30" data-r="10" href="https://www.instagram.com/creepypasta.irl/" target="_blank" rel="noopener" aria-label="@creepypasta.irl on Instagram, 37K followers">
           <svg class="iglogo" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg-creepy" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".3" stop-color="#fa7e1e"/><stop offset=".6" stop-color="#d62976"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="url(#igg-creepy)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="url(#igg-creepy)" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="url(#igg-creepy)"/></svg>
           <div class="ighead"><img class="igav" src="img/ig/creepy-avatar.webp" alt="" loading="lazy" decoding="async"><div><b>creepypasta.irl</b><small>Modern Creepypasta</small><strong>37K followers</strong><small>26 posts</small></div></div>
           <div class="iggrid"><span><img src="img/ig/creepy-1.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#111"/></svg></span><span><img src="img/ig/creepy-2.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#111"/></svg></span><span><img src="img/ig/creepy-3.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#111"/></svg></span><span><img src="img/ig/creepy-4.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#111"/></svg></span><span><img src="img/ig/creepy-5.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#111"/></svg></span><span><img src="img/ig/creepy-6.webp" alt="" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="#fff"/><path d="M10 8.5v7l6-3.5z" fill="#111"/></svg></span></div>
@@ -1181,6 +1199,7 @@ function update(t) {
   const onPaper = papR.some(r => r.top < 40 && r.bottom > 40);
   const onPaperLow = papR.some(r => r.top < H - 60 && r.bottom > H - 60);
   topbar.classList.toggle('light', onPaper);
+  topbar.classList.toggle('solid', y > 20);
   sidenav.classList.toggle('light', onPaperLow);
   sidenav.classList.toggle('show', s > 1.25);
   document.body.classList.toggle('nav-on', s > 1.25);   // side menu shows the logo, so hide the top one
