@@ -27,6 +27,9 @@ Then connect your domain in the host's settings.
 - Every other image, font and script in `dist/` gets a fingerprint in its name (e.g. `scene-l.ac447e84.webp`). That lets browsers keep them cached for a year; after you change an image and rebuild, its name changes so visitors get the new one straight away. Always upload the whole `dist/` folder, never single files.
 - Preview lite mode on any device by adding `?lite` to the address, e.g. `yourdomain.com/?lite`.
 
+## SEO pages
+`pages/` holds the extra pages (/faq/, /islamic-history-content-for-brands/, /ai-anime-reels-for-brands/, /work/tareekh-anime/). They share `pages/_partials/` (CSS, header, footer, call to action). `seo/` holds robots.txt, sitemap.xml and llms.txt. `build.py` copies all of these into `dist/`. When you add a page, also add it to `seo/sitemap.xml`. The ranked to-do list is in `SEO-PLAN.md`.
+
 ## What's in this folder
 | Folder | Used by the live site? |
 |---|---|

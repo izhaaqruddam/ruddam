@@ -151,6 +151,27 @@ def main():
     html = html.replace('<head>', f'<head>\n<script>window.__ASSETS={json.dumps(lookup, separators=(",", ":"))}</script>', 1)
     (DIST / 'index.html').write_text(html, encoding='utf-8')
 
+    # SEO pages: pages/<path>/index.html -> dist/<path>/index.html. They share pages/_partials/
+    # (CSS, header, footer, call-to-action) and link files with absolute paths (/fonts/..., /img/...).
+    PAGES = ROOT / 'pages'
+    part = lambda n: (PAGES / '_partials' / n).read_text(encoding='utf-8')
+    for src in sorted(PAGES.rglob('index.html')) if PAGES.exists() else []:
+        if '_partials' in src.parts:
+            continue
+        page = (src.read_text(encoding='utf-8')
+                .replace('<!--PAGE_CSS-->', part('pages.css')).replace('<!--HEADER-->', part('header.html'))
+                .replace('<!--FOOTER-->', part('footer.html')).replace('<!--CTA-->', part('cta.html')))
+        for old, new in FIXED.items():
+            page = page.replace(old, new)
+        for old, new in renamed.items():
+            page = page.replace('/' + old, '/' + new)
+        out = DIST / src.parent.relative_to(PAGES) / 'index.html'
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(page, encoding='utf-8')
+    # robots.txt, sitemap.xml, llms.txt at the top of the site
+    for f in sorted((ROOT / 'seo').glob('*')) if (ROOT / 'seo').exists() else []:
+        shutil.copy2(f, DIST / f.name)
+
     if (SRC / 'reels').exists() and any((SRC / 'reels').iterdir()):
         shutil.copytree(SRC / 'reels', DIST / 'assets' / 'reels')
     (DIST / '_headers').write_text(
