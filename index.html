@@ -138,7 +138,7 @@ body.bar-on .sidenav .ed{opacity:0;pointer-events:none}
 .bookbar .short{display:none}
 body.bar-on .bookbar{transform:none}
 .topbar,.sidenav{transition:top .45s cubic-bezier(.2,.8,.2,1),transform .45s cubic-bezier(.2,.8,.2,1),background .4s,color .4s,opacity .5s}
-body.bar-on .topbar{transform:translateY(-100%);opacity:0;pointer-events:none}
+body.bar-on .topbar,body.on-contact .topbar{transform:translateY(-100%);opacity:0;pointer-events:none}
 @media (max-width:900px){.bb-act .ghost{display:none}}
 @media (max-width:600px){
   .bookbar{grid-template-columns:auto 1fr auto;gap:10px;padding:0 14px;font-size:12.5px}
@@ -223,13 +223,13 @@ body.go .frame .e{transform:none}
 .ftitle .flogo img{height:96px;width:auto;display:block}
 .ftitle .ch{display:inline-block;opacity:0;transform:translateY(.35em);transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1)}
 body.go .ftitle .ch{opacity:1;transform:none}
-.fmore{margin-top:16px;opacity:0;will-change:opacity}
-.fmore p{font-family:var(--serif);font-size:16px;line-height:1.05;margin-bottom:14px}
-.fmore ol{list-style:none;font-weight:700;font-size:14.5px;line-height:1.02;letter-spacing:-.02em}
-.fmore a{display:flex;justify-content:space-between;text-decoration:none}
-.fmore a span{font-family:var(--arabic);font-weight:400;font-size:12px;opacity:.7}
-.fmore a:hover{color:var(--gold)}
-.cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);color:rgba(255,255,255,.55);font-size:11px;letter-spacing:.3em;text-transform:uppercase;z-index:20;opacity:0;transition:opacity 1s 2.2s}
+/* opening screen: a fixed layer over the Contact screen; it fades out as the visitor scrolls */
+#opener{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
+#opener.gone{visibility:hidden}
+.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:rgba(255,255,255,.9);font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;z-index:20;opacity:0;transition:opacity 1s 2.2s;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.cue .b{display:flex;flex-direction:column;align-items:center;gap:8px;padding-left:.3em;animation:cueBounce 1.6s cubic-bezier(.45,0,.55,1) infinite}
+.cue .chev{width:11px;height:11px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg)}
+@keyframes cueBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
 body.go .cue{opacity:1}
 
 /* ================= PAPER blocks (slide over pinned stages) ================= */
@@ -360,7 +360,7 @@ details p{margin-top:10px;color:var(--muted);line-height:1.6;font-size:15px;max-
 
 /* finale */
 /* contact: its own hero */
-#contact{height:440vh}
+#contact{height:440vh;margin-top:0}
 .ccon{z-index:3;opacity:.9}
 .ccon>*{animation:none!important}
 .ccon.drawn>*{animation:draw 2.6s cubic-bezier(.65,0,.35,1) forwards!important}
@@ -422,6 +422,7 @@ details p{margin-top:10px;color:var(--muted);line-height:1.6;font-size:15px;max-
   .site-foot{padding-left:6vw}
 }
 @media (prefers-reduced-motion:reduce){
+  .cue .b{animation:none}
   .w>span{transform:none;transition:none}
   .fade{opacity:1;transform:none}
 }
@@ -444,7 +445,8 @@ html.lite .ccard{background:rgba(10,8,6,.5)}
 html.lite .armillary img{filter:none}
 /* each will-change layer holds GPU memory; scenes far off screen give theirs back (JS adds .live near the viewport) */
 .chapter:not(.live) :is(.zoom,.plate-fig,.prop,.floaty,.mega,.serifline,.cmega .cl>span),
-#hero:not(.live) :is(.scene,.hfig,.c1fig,.c1fig .glow,.armillary,.armillary img,.prop,.mega,.serifline,.frame,.fmore){will-change:auto}
+#hero:not(.live) :is(.scene,.hfig,.c1fig,.c1fig .glow,.armillary,.armillary img,.prop,.mega,.serifline){will-change:auto}
+#opener.gone :is(.frame,.construct,.loader-bg){will-change:auto}
 .loader-bg.done,.construct.done{display:none}
 </style>
 <script src="js/lenis.min.js" defer></script>
@@ -479,17 +481,75 @@ html.lite .armillary img{filter:none}
   <div class="ed"><img src="img/brand/logo.webp" alt="" style="height:64px;width:auto;margin-bottom:10px;display:block">Ruddam</div>
   <div>
     <ol>
-      <li><a href="#proof" data-jump>Proof <span>١</span></a></li>
-      <li><a href="#work" data-jump>Portfolio <span>٢</span></a></li>
-      <li><a href="#story" data-jump>Storytelling <span>٣</span></a></li>
-            <li><a href="#process" data-jump>Process <span>٤</span></a></li><li><a href="#growth" data-jump>Growth <span>٥</span></a></li>
-      <li><a href="#contact" data-jump>Contact <span>٦</span></a></li>
+      <li><a href="#contact" data-jump>Contact <span>١</span></a></li>
+      <li><a href="#proof" data-jump>Proof <span>٢</span></a></li>
+      <li><a href="#work" data-jump>Portfolio <span>٣</span></a></li>
+      <li><a href="#story" data-jump>Storytelling <span>٤</span></a></li>
+      <li><a href="#process" data-jump>Process <span>٥</span></a></li>
+      <li><a href="#growth" data-jump>Growth <span>٦</span></a></li>
     </ol>
     <small>© Ruddam 2026</small>
   </div>
 </aside>
 
 <!-- ================= HERO ================= -->
+<!-- ================= OPENING SCREEN (fades into Contact) ================= -->
+<div id="opener">
+    <!-- loader layers -->
+    <div class="layer loader-bg" id="loaderBg"></div>
+    <svg class="construct" id="construct" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <circle pathLength="1" cx="800" cy="500" r="470"/>
+      <circle pathLength="1" cx="800" cy="500" r="290" class="g"/>
+      <rect pathLength="1" x="510" y="210" width="580" height="580"/>
+      <rect pathLength="1" x="510" y="210" width="580" height="580" transform="rotate(45 800 500)" class="g"/>
+      <line pathLength="1" x1="0" y1="500" x2="1600" y2="500"/>
+      <line pathLength="1" x1="800" y1="0" x2="800" y2="1000"/>
+      <line pathLength="1" x1="0" y1="0" x2="1600" y2="1000"/>
+      <line pathLength="1" x1="1600" y1="0" x2="0" y2="1000"/>
+      <circle pathLength="1" cx="1270" cy="500" r="180"/>
+      <circle pathLength="1" cx="330" cy="500" r="180"/>
+      <rect pathLength="1" x="1090" y="320" width="360" height="360"/>
+      <rect pathLength="1" x="150" y="320" width="360" height="360"/>
+      <path pathLength="1" d="M0 150 L1600 150 M0 850 L1600 850 M330 0 L330 1000 M1270 0 L1270 1000"/>
+      <path pathLength="1" class="g" d="M800 30 A470 470 0 0 1 1270 500 A470 470 0 0 1 800 970 A470 470 0 0 1 330 500 A470 470 0 0 1 800 30"/>
+    </svg>
+
+    <div class="frame" id="frame">
+      <i class="e t"></i><i class="e r"></i><i class="e b"></i><i class="e l"></i>
+      <div class="frame-in">
+        <div class="ftitle" id="ftitle"></div>
+      </div>
+    </div>
+    <div class="cue" id="cue"><span class="b">Scroll<i class="chev"></i></span></div>
+</div>
+
+<!-- ================= CONTACT (its own hero) ================= -->
+<section class="chapter contact" id="contact" data-name="Salahuddin Ayyubi" data-ar="صلاح الدين" data-img="assets/contact/bg.jpg" data-origin="50% 57%" data-fig="assets/contact/figure.png" data-props="assets/contact/prop-1.png,assets/contact/prop-2.png" data-tint="#0b0f1e,#8a6a3a">
+  <div class="stage">
+    <div class="zoom"></div>
+    <div class="layer shade" style="background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.35) 60%,rgba(0,0,0,.5))"></div>
+    <svg class="construct ccon" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <circle pathLength="1" cx="800" cy="500" r="470" class="g"/>
+      <rect pathLength="1" x="510" y="210" width="580" height="580"/>
+      <rect pathLength="1" x="510" y="210" width="580" height="580" transform="rotate(45 800 500)" class="g"/>
+      <line pathLength="1" x1="0" y1="500" x2="1600" y2="500"/>
+      <line pathLength="1" x1="0" y1="0" x2="1600" y2="1000"/>
+      <line pathLength="1" x1="1600" y1="0" x2="0" y2="1000"/>
+      <circle pathLength="1" cx="800" cy="500" r="290"/>
+    </svg>
+    <div class="cwrap">
+      <div class="ckicker"><span>Contact</span><span class="ar">١</span><span>Now booking brands for 2027</span></div>
+      <h2 class="cmega"><span class="cl"><span>Let's make</span></span><span class="cl"><span>your <i>history.</i></span></span></h2>
+      <p class="cline"><span class="swash">Y</span>our brand has a story. We'll research it, film it with AI and put it in front of people who care.</p>
+      <div class="ccards">
+        <a class="ccard primary" href="#contact" data-contact><small>Fastest</small><b>Book a strategy call</b><span>30 minutes, free, no pitch deck needed →</span></a>
+        <a class="ccard" href="https://www.instagram.com/tareekh.anime/" target="_blank" rel="noopener" data-ig><small>Instagram</small><b>DM us</b><span>@tareekh.anime ↗</span></a>
+        <a class="ccard" href="#contact" data-email hidden><small>Email</small><b>Write to us</b><span data-email-text></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="hero">
   <div class="stage" id="heroStage">
 
@@ -547,42 +607,7 @@ html.lite .armillary img{filter:none}
     <h2 class="mega" id="c1title" style="transform:translateY(80vh)">50K</h2>
     <p class="serifline" id="c1line"><span class="swash">F</span>ollowers in thirty days, on a page that started from nothing.</p>
 
-    <!-- loader layers -->
-    <div class="layer loader-bg" id="loaderBg"></div>
-    <svg class="construct" id="construct" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <circle pathLength="1" cx="800" cy="500" r="470"/>
-      <circle pathLength="1" cx="800" cy="500" r="290" class="g"/>
-      <rect pathLength="1" x="510" y="210" width="580" height="580"/>
-      <rect pathLength="1" x="510" y="210" width="580" height="580" transform="rotate(45 800 500)" class="g"/>
-      <line pathLength="1" x1="0" y1="500" x2="1600" y2="500"/>
-      <line pathLength="1" x1="800" y1="0" x2="800" y2="1000"/>
-      <line pathLength="1" x1="0" y1="0" x2="1600" y2="1000"/>
-      <line pathLength="1" x1="1600" y1="0" x2="0" y2="1000"/>
-      <circle pathLength="1" cx="1270" cy="500" r="180"/>
-      <circle pathLength="1" cx="330" cy="500" r="180"/>
-      <rect pathLength="1" x="1090" y="320" width="360" height="360"/>
-      <rect pathLength="1" x="150" y="320" width="360" height="360"/>
-      <path pathLength="1" d="M0 150 L1600 150 M0 850 L1600 850 M330 0 L330 1000 M1270 0 L1270 1000"/>
-      <path pathLength="1" class="g" d="M800 30 A470 470 0 0 1 1270 500 A470 470 0 0 1 800 970 A470 470 0 0 1 330 500 A470 470 0 0 1 800 30"/>
-    </svg>
 
-    <div class="frame" id="frame">
-      <i class="e t"></i><i class="e r"></i><i class="e b"></i><i class="e l"></i>
-      <div class="frame-in">
-        <div class="ftitle" id="ftitle"></div>
-        <div class="fmore" id="fmore">
-          <p>Islamic history, told for brands.<br>Built with AI. Proven at 50K.</p>
-          <ol>
-            <li><a href="#proof" data-jump>Proof <span>١</span></a></li>
-            <li><a href="#work" data-jump>Portfolio <span>٢</span></a></li>
-            <li><a href="#story" data-jump>Storytelling <span>٣</span></a></li>
-                        <li><a href="#process" data-jump>Process <span>٤</span></a></li><li><a href="#growth" data-jump>Growth <span>٥</span></a></li>
-            <li><a href="#contact" data-jump>Contact <span>٦</span></a></li>
-          </ol>
-        </div>
-      </div>
-    </div>
-    <div class="cue" id="cue">Scroll</div>
   </div>
 </section>
 
@@ -762,32 +787,6 @@ html.lite .armillary img{filter:none}
   <div class="torn bottom"></div>
 </div>
 
-<!-- ================= CONTACT (its own hero) ================= -->
-<section class="chapter contact" id="contact" data-name="Salahuddin Ayyubi" data-ar="صلاح الدين" data-img="assets/contact/bg.jpg" data-origin="50% 57%" data-fig="assets/contact/figure.png" data-props="assets/contact/prop-1.png,assets/contact/prop-2.png" data-tint="#0b0f1e,#8a6a3a">
-  <div class="stage">
-    <div class="zoom"></div>
-    <div class="layer shade" style="background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.35) 60%,rgba(0,0,0,.5))"></div>
-    <svg class="construct ccon" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <circle pathLength="1" cx="800" cy="500" r="470" class="g"/>
-      <rect pathLength="1" x="510" y="210" width="580" height="580"/>
-      <rect pathLength="1" x="510" y="210" width="580" height="580" transform="rotate(45 800 500)" class="g"/>
-      <line pathLength="1" x1="0" y1="500" x2="1600" y2="500"/>
-      <line pathLength="1" x1="0" y1="0" x2="1600" y2="1000"/>
-      <line pathLength="1" x1="1600" y1="0" x2="0" y2="1000"/>
-      <circle pathLength="1" cx="800" cy="500" r="290"/>
-    </svg>
-    <div class="cwrap">
-      <div class="ckicker"><span>Contact</span><span class="ar">٦</span><span>Now booking brands for 2027</span></div>
-      <h2 class="cmega"><span class="cl"><span>Let's make</span></span><span class="cl"><span>your <i>history.</i></span></span></h2>
-      <p class="cline"><span class="swash">Y</span>our brand has a story. We'll research it, film it with AI and put it in front of people who care.</p>
-      <div class="ccards">
-        <a class="ccard primary" href="#contact" data-contact><small>Fastest</small><b>Book a strategy call</b><span>30 minutes, free, no pitch deck needed →</span></a>
-        <a class="ccard" href="https://www.instagram.com/tareekh.anime/" target="_blank" rel="noopener" data-ig><small>Instagram</small><b>DM us</b><span>@tareekh.anime ↗</span></a>
-        <a class="ccard" href="#contact" data-email hidden><small>Email</small><b>Write to us</b><span data-email-text></span></a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <script>
 /* ===================== CONFIG — edit me ===================== */
@@ -1063,13 +1062,14 @@ function startLenis() {
 // Scrolling always moves the page by exactly what the wheel / trackpad / finger asks for,
 // at a constant rate. Only once the page has fully come to rest just short of (or just past)
 // a scene does it ease the last little bit into place. Touch scrolling is left fully native.
-// Landing points: the opening painting, chapter one, the top of each paper section,
+// Landing points: the opening screen, the contact screen, the painting, chapter one, the top of each paper section,
 // each scene once its title and line are in, and the contact screen.
 const CATCH = .22;   // screen heights: how close counts as "stopped at a scene"
 let LANDS = [], gliding = false, settleT = 0;
 function measureLands() {
   const top = el => el.getBoundingClientRect().top + scrollY;
-  LANDS = [0, 4.75 * H, ...$$('.paper-block').map(top),
+  const ht = top($('#hero'));
+  LANDS = [0, ht, ht + 4.75 * H, ...$$('.paper-block').map(top),
     ...$$('.chapter:not(.contact)').map(c => top(c) + 1.4 * H), top($('#contact')) + 2.2 * H].sort((a, b) => a - b);
 }
 const nearest = y => LANDS.reduce((b, l) => Math.abs(l - y) < Math.abs(b - y) ? l : b, 0);
@@ -1102,6 +1102,7 @@ $$('[data-jump]').forEach(a => a.addEventListener('click', e => {
   if (t.classList.contains('chapter')) y += H * 1.4;           // land when the scene is revealed (same as its landing point)
   if (t.id === 'proof') y = $('#proof').offsetTop + H * .1;
   if (t.id === 'contact') y = $('#contact').offsetTop + H * 2.2;
+  if (t.id === 'hero') y = 0;   // the logo: back to the opening screen
   glide(y, 1.6);
 }));
 
@@ -1118,7 +1119,7 @@ $$('[data-split], .fade').forEach(el => io.observe(el));
 
 /* ---------- scroll choreography ---------- */
 const hero = $('#hero'), scene = $('#scene'), figL = $('#figL'), figR = $('#figR'), loaderBg = $('#loaderBg'), construct = $('#construct'),
-      frame = $('#frame'), ftitle = $('#ftitle'), fmore = $('#fmore'), cue = $('#cue'), c1fig = $('#c1fig'), c1title = $('#c1title'), c1line = $('#c1line'),
+      frame = $('#frame'), ftitle = $('#ftitle'), cue = $('#cue'), opener = $('#opener'), c1fig = $('#c1fig'), c1title = $('#c1title'), c1line = $('#c1line'),
       sidenav = $('#sidenav'), topbar = $('#topbar'), fan = $('#fan'), papers = $$('.paper-block');
 const chapters = $$('.chapter:not(.contact)').map(ch => ({ el: ch, zoom: $('.zoom', ch), mega: $('.mega', ch), line: $('.serifline', ch), cta: $('.cta', ch), floats: $$('.floaty', ch), fig: ch._fig, props: ch._props || [] }));
 
@@ -1131,7 +1132,7 @@ function figMotion(f, ls, from, grounded) {
   f.style.transform = `translate3d(calc(${lerp(from, 0, e)}vw + ${mx * 22}px), calc(${lerp(14, 0, e) - lift}vh + ${mouseY}px), 0) scale(${lerp(1.2, 1, e)})`;
 }
 const armEl = $('#armillary'), heroPropsEl = $('#heroProps'), fanCards = $$('.card', fan), navLinks = $$('a', sidenav);
-const NAVT = [['proof', $('#proof')], ['work', $('#work')], ['story', $('#story')], ['process', $('#process')], ['growth', $('#growth')], ['contact', $('#contact')]];
+const NAVT = [['contact', $('#contact')], ['proof', $('#hero')], ['proof', $('#proof')], ['work', $('#work')], ['story', $('#story')], ['process', $('#process')], ['growth', $('#growth')]];
 let portalIdle = false, heroLive;
 let floatsMobile;
 function update(t) {
@@ -1140,23 +1141,29 @@ function update(t) {
   // browser to re-lay-out the page mid-frame, several times per frame, which stutters
   const chR = chapters.map(c => c.el.getBoundingClientRect()), conR = contact.el.getBoundingClientRect(),
         fanR = mobile ? null : fan.getBoundingClientRect(), papR = papers.map(p => p.getBoundingClientRect()),
-        navR = NAVT.map(([, el]) => el.getBoundingClientRect());
+        navR = NAVT.map(([, el]) => el.getBoundingClientRect()), heroTop = hero.offsetTop;
   mx += (tmx - mx) * .06; my += (tmy - my) * .06;
 
-  /* HERO timeline (s = viewport-heights scrolled) */
-  const heroNear = s < 8;
-  if (heroLive !== heroNear) { heroLive = heroNear; hero.classList.toggle('live', heroNear); }
-  if (s < 7) {
+  /* OPENING screen (s = viewport-heights scrolled): the black title screen fades to reveal Contact underneath */
+  opener.classList.toggle('gone', s >= .6);
+  if (s < .6) {
     const a = range(s, 0, .55);
     loaderBg.style.opacity = 1 - eOut(a);
     construct.style.opacity = 1 - eOut(range(s, 0, .4));
     // fully faded loader layers are taken out so they stop holding full-screen GPU layers
     loaderBg.classList.toggle('done', a >= 1); construct.classList.toggle('done', s >= .4);
-    scene.style.transform = `translate3d(${-mx * 12}px, ${-my * 8}px, 0) scale(${lerp(1.18, 1.03, eOut(range(s, 0, 1.2)))})`;
-    fmore.style.opacity = eOut(range(s, .05, .3));
-    ftitle.style.transform = `translateY(${-eOut(range(s, .02, .3)) * 0}px)`;
-    frame.style.transform = `translate(-50%, calc(-50% - ${Math.max(0, s - .38) * H}px))`;
+    frame.style.opacity = 1 - eOut(range(s, .12, .45));
+    frame.style.transform = `translate(-50%, calc(-50% - ${Math.max(0, s - .08) * H * .6}px))`;
     cue.style.opacity = document.body.classList.contains('go') ? 1 - range(s, 0, .15) : 0;
+  }
+
+  /* HERO timeline (hs = viewport-heights scrolled since the painting reached the top; it comes after Contact) */
+  const hs = (y - heroTop) / H;
+  const heroNear = hs > -1.5 && hs < 8;
+  if (heroLive !== heroNear) { heroLive = heroNear; hero.classList.toggle('live', heroNear); }
+  if (hs > -1.2 && hs < 7) {
+    { const s = hs;
+    scene.style.transform = `translate3d(${-mx * 12}px, ${-my * 8}px, 0) scale(${lerp(1.18, 1.03, eOut(range(s, 0, 1.2)))})`;
 
     const d = eIO(range(s, .2, 2.6)), sp = mobile ? .7 : 1;
     figL.style.transform = `translate3d(calc(${lerp(-12, 6, d) * sp}vw + ${mx * 26}px), calc(${lerp(8, -2, d) + Math.sin(t / 1400) * .8}vh + ${my * 12}px), 0) rotate(${lerp(-5, 2, d)}deg)`;
@@ -1182,6 +1189,7 @@ function update(t) {
     c1title.style.transform = `translateY(${lerp(80, 0, m)}vh) translateY(${-Math.max(0, s - 5.0) * .35 * H}px)`;
     const l = eOut(range(s, 4.05, 4.7));
     c1line.style.opacity = l; c1line.style.transform = `translateY(${(1 - l) * 40}px)`;
+    }
   }
 
   /* chapters: scene zooms out from a detail, title rises, cards drift */
@@ -1241,14 +1249,15 @@ function update(t) {
   sidenav.classList.toggle('light', onPaperLow);
   sidenav.classList.toggle('show', s > 1.25);
   document.body.classList.toggle('nav-on', s > 1.25);   // side menu shows the logo, so hide the top one
-  document.body.classList.toggle('bar-on', s > .9 && conR.top > H * .5);   // Book a call banner: after the opening screen, until the Contact cards take over
-  let cur = 'proof';
+  document.body.classList.toggle('on-contact', s > .6 && conR.bottom >= H * .5);   // Contact has its own cards and the side menu: no top bar over the painting
+  document.body.classList.toggle('bar-on', conR.bottom < H * .5);   // Book a call banner: once the Contact screen (first after the opening) has scrolled away
+  let cur = 'contact';
   NAVT
     .forEach(([id, el], i) => { const r = navR[i]; const top = el.classList.contains('chapter') ? r.top + H * .6 : r.top; if (top < H * .5) cur = id; });
   navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
 
   // the canvas only works while the hero/50K stage is on screen
-  if (s < hero.offsetHeight / H) { drawPortal(t / 1000); portalIdle = false; }
+  if (hs > -1 && hs < hero.offsetHeight / H) { drawPortal(t / 1000); portalIdle = false; }
   else if (!portalIdle) { ctx.clearRect(0, 0, cv.width, cv.height); portalIdle = true; }
 }
 
@@ -1268,7 +1277,7 @@ addEventListener('DOMContentLoaded', () => {});
 window.addEventListener('load', () => {});
 history.scrollRestoration = 'manual'; scrollTo(0, 0);
 buildSpace();
-/* ---------- intro autoplay: if the visitor hasn't scrolled once the opening has played, carry them into chapter one ---------- */
+/* ---------- intro autoplay: if the visitor hasn't scrolled once the opening has played, carry them to the Contact screen ---------- */
 // Visitors who don't know to scroll would otherwise sit on the black opening screen. Any wheel, touch, click or key
 // press (before or during the glide) hands control straight back to them.
 const AUTO_WAIT = 1500;   // ms after the opening animation finishes
@@ -1279,9 +1288,10 @@ function autoIntro() {
   if (introTouched || scrollY > 10) return;
   autoOn = gliding = true;
   const done = () => { autoOn = gliding = false; };
-  // stop on the painted scene with the Ruddam card (logo, line, menu) fully in, just before the card starts moving up (s = .38)
-  if (lenis) lenis.scrollTo(.37 * H, { duration: 2.4, easing: eIO, onComplete: done });
-  else { scrollTo({ top: .37 * H, behavior: 'smooth' }); setTimeout(done, 1500); }
+  // stop on the Contact screen with its headline, line and cards fully in (its landing point)
+  const to = $('#contact').offsetTop + 2.2 * H;
+  if (lenis) lenis.scrollTo(to, { duration: 4.2, easing: eIO, onComplete: done });
+  else { scrollTo({ top: to, behavior: 'smooth' }); setTimeout(done, 2500); }
 }
 
 function boot() {
