@@ -12,14 +12,14 @@ Prompts tested: "Islamic content agency for brands", "AI anime video production 
 ## Done in this change
 1. FAQ page (/faq/) with 14 answers and FAQPage schema. All answers come from claims already on the homepage.
 2. Service pages built around the empty queries: /islamic-history-content-for-brands/ and /ai-anime-reels-for-brands/.
-3. Case study page /work/tareekh-anime/ (0 to 50K in 30 days; top reels 2.8M, 1.2M, 239K views).
+3. Case study page /work/tareekh-anime/ (0 to 90K in 9 weeks; top reels 2.8M, 1.2M, 239K views).
 4. Homepage: Organization, WebSite and FAQPage schema, plus links to the new pages.
 5. robots.txt, sitemap.xml and llms.txt.
 
 ## Your to-do list, ranked
 1. Deploy: `python build.py` then `npx wrangler deploy`.
 2. Submit https://ruddam.com/sitemap.xml in Google Search Console and Bing Webmaster Tools. ChatGPT search uses Bing's index, so Bing matters as much as Google.
-3. Create profiles where these searches already look: Contra, DesignRush, Clutch, and a Fiverr Pro or Upwork agency listing. Use the same one-line description everywhere: "Ruddam makes Islamic history content for brands with AI. We grew @tareekh.anime from zero to 50K followers in 30 days."
+3. Create profiles where these searches already look: Contra, DesignRush, Clutch, and a Fiverr Pro or Upwork agency listing. Use the same one-line description everywhere: "Ruddam makes Islamic history content for brands with AI. We grew @tareekh.anime from zero to 90K followers in 9 weeks."
 4. Put a link to ruddam.com in the bios of @tareekh.anime, @suddenly.horror and @creepypasta.irl.
 5. Pitch a guest post or interview to The Muslim Vibe, Amaliah or Salaam Gateway about the tareekh.anime growth.
 6. Write one how-to article a month aimed at the buyer queries, e.g. "How Muslim brands can use Islamic history on Instagram" and "How to keep AI anime characters consistent".
